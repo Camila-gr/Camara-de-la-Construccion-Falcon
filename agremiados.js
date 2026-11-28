@@ -17,7 +17,7 @@
     nombre: /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ][a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s.'-]{2,79}$/,
     rifEmpresa: /^[JVEjve]-?[0-9]{8,9}-?[0-9]?$/,
     rifNegocio: /^[Jj]-?[0-9]{8,9}-?[0-9]?$/,
-    rifPersonal: /^[VEve]-?[0-9]{8,9}-?[0-9]?$/,
+    rifPersonal: /^[JVEjve]-?[0-9]{8,9}-?[0-9]?$/,
     registro: /^[0-9A-Za-zÁÉÍÓÚáéíóúÑÑüÜ][0-9A-Za-zÁÉÍÓÚáéíóúÑÑüÜ\-/.\s]{4,39}$/,
     textoAcademico: /^[0-9A-Za-zÁÉÍÓÚáéíóúÑÑüÜ][0-9A-Za-zÁÉÍÓÚáéíóúÑÑüÜ.,'()/\-\s]{2,149}$/
   };
@@ -36,7 +36,7 @@
       { name: "pro-cedula", tipo: "cedula", mensajeError: "Cédula inválida. Formato: V-12345678." },
       { name: "pro-nacimiento", tipo: "fechaNacimiento", minEdad: 18, maxEdad: 110 },
       { name: "pro-correo", tipo: "correo", mensajeError: "Ingrese un correo electrónico válido." },
-      { name: "pro-rif", tipo: "rif", patron: PATRONES.rifPersonal, mensajeError: "RIF personal inválido. Formato: V-12345678-9." },
+      { name: "pro-rif", tipo: "rif", patron: PATRONES.rifPersonal, mensajeError: "RIF personal inválido. Formato: J-12345678-9." },
       { name: "pro-profesion", tipo: "texto", min: 3, max: 100, patron: PATRONES.textoAcademico, mensajeError: "Ingrese una profesión válida (mínimo 3 caracteres)." },
       { name: "pro-institucion", tipo: "texto", min: 3, max: 150, patron: PATRONES.textoAcademico, mensajeError: "Ingrese el nombre de la institución universitaria." },
       { name: "pro-anio-graduacion", tipo: "anio", minAnio: 1940, mensajeError: "Año de graduación inválido (entre 1940 y el año actual)." }
