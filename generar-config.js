@@ -111,3 +111,53 @@ const contenido = `/* =========================================================
 const destino = path.join(__dirname, "supabase-config.js");
 fs.writeFileSync(destino, contenido, "utf8");
 console.log("OK: supabase-config.js seguro generado correctamente.");
+
+/* ---------- Configuración del panel administrador ---------- */
+const contenidoPanel = `/* =========================================================
+   Panel Administrador — Configuración de Supabase
+
+   ARCHIVO GENERADO — no editar a mano.
+   Cambia las variables en .env (local) o Vercel y ejecuta: npm run build
+   ========================================================= */
+(function (globalScope) {
+  "use strict";
+
+  var cfg = {
+    url: ${JSON.stringify(url)},
+    anonKey: ${JSON.stringify(key)}
+  };
+
+  Object.defineProperty(globalScope, "PANEL_CONFIG", {
+    value: Object.freeze(cfg),
+    writable: false,
+    configurable: false,
+    enumerable: false
+  });
+
+  if (globalScope.supabase && typeof globalScope.supabase.createClient === "function") {
+    Object.defineProperty(globalScope, "PANEL_SUPABASE", {
+      value: globalScope.supabase.createClient(cfg.url, cfg.anonKey, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: false,
+          storageKey: "ccf-panel-sesion"
+        }
+      }),
+      writable: false,
+      configurable: false,
+      enumerable: false
+    });
+  } else {
+    console.error("Panel: no se pudo inicializar el cliente de Supabase.");
+  }
+})(window);
+`;
+
+const carpetaPanel = path.join(__dirname, "panel");
+if (fs.existsSync(carpetaPanel)) {
+  fs.writeFileSync(path.join(carpetaPanel, "panel-config.js"), contenidoPanel, "utf8");
+  console.log("OK: panel/panel-config.js seguro generado correctamente.");
+} else {
+  console.warn("AVISO: no existe la carpeta panel/, se omitio panel/panel-config.js");
+}

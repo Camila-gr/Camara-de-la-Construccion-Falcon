@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convenios | Panel administrativo</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#1b2632">
+  <link rel="icon" type="image/png" href="../images/logo-edificios.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+<div class="panel">
+  <aside class="lateral">
+    <a class="lateral__marca" href="inicio.html">
+      <img src="../images/logo-edificios.png" alt="" width="40" height="40">
+      <span>
+        <strong>Cámara de la Construcción</strong>
+        <span>Panel administrativo</span>
+      </span>
+    </a>
+
+    <div>
+      <p class="lateral__titulo">Secciones</p>
+      <nav class="lateral__nav" aria-label="Secciones del panel">
+        <a href="inicio.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+          Resumen
+        </a>
+        <a href="agremiados.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Agremiados
+        </a>
+        <a href="programas.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6v3H9z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+          Programas
+        </a>
+        <a href="convenios.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/></svg>
+          Convenios
+        </a>
+      </nav>
+    </div>
+
+    <div class="lateral__cuenta">
+      <div class="lateral__usuario">
+        <strong data-usuario-correo>Administrador</strong>
+        <span data-usuario-email></span>
+      </div>
+      <button type="button" class="boton-cerrar" data-cerrar-sesion>Cerrar sesión</button>
+      <a class="boton-cerrar" href="../index.html">Ver sitio público</a>
+    </div>
+  </aside>
+
+  <main class="contenido">
+    <header class="cabecera">
+      <div class="cabecera__texto">
+        <h1>Convenios · Censo de formación técnica</h1>
+        <p>Personas inscritas en las áreas de formación técnica del convenio. Puedes filtrar por área, turno o modalidad y descargar constancias y reportes en PDF.</p>
+      </div>
+      <div class="cabecera__acciones">
+        <button type="button" class="boton boton--claro" id="btn-pdf-general">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
+          PDF general
+        </button>
+        <button type="button" class="boton boton--acento" id="btn-pdf-area">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
+          PDF por área
+        </button>
+      </div>
+    </header>
+
+    <div id="panel-error" class="aviso aviso--error" data-error-panel hidden></div>
+    <div id="panel-cargando" class="cargando">Cargando inscripciones del convenio…</div>
+
+    <div class="metricas" id="metricas-convenios" hidden></div>
+
+    <div class="rejilla-2" id="bloques-convenios" hidden>
+      <section class="tarjeta">
+        <div class="tarjeta__cabecera">
+          <h2>Cantidad de inscritos por área</h2>
+          <small>Haz clic en un área para filtrar el listado</small>
+        </div>
+        <div id="barras-areas"></div>
+      </section>
+
+      <section class="tarjeta">
+        <div class="tarjeta__cabecera">
+          <h2>Inscritos por turno y modalidad</h2>
+          <small>Preferencias declaradas</small>
+        </div>
+        <div id="barras-turnos"></div>
+        <div id="barras-modalidad" class="mt-1"></div>
+      </section>
+    </div>
+
+    <section class="tarjeta" id="tarjeta-convenios" hidden>
+      <div class="tarjeta__cabecera">
+        <h2>Personas inscritas</h2>
+        <small id="resumen-convenios"></small>
+      </div>
+
+      <div class="barra-herramientas">
+        <div class="campo campo--ancho">
+          <label for="buscar-convenios">Buscar</label>
+          <input type="search" id="buscar-convenios" placeholder="Nombre, cédula, correo, teléfono, área…">
+        </div>
+        <div class="campo">
+          <label for="filtro-area">Área de formación</label>
+          <select id="filtro-area"></select>
+        </div>
+        <div class="campo">
+          <label for="filtro-turno">Turno</label>
+          <select id="filtro-turno"></select>
+        </div>
+        <div class="campo">
+          <label for="filtro-modalidad">Modalidad</label>
+          <select id="filtro-modalidad"></select>
+        </div>
+        <div class="campo">
+          <span class="campo__etiqueta">&nbsp;</span>
+          <button type="button" class="boton boton--fantasma" id="btn-limpiar">Limpiar filtros</button>
+        </div>
+      </div>
+
+      <div id="tabla-convenios"></div>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="panel-config.js"></script>
+<script src="js/panel-core.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+<script src="js/panel-pdf.js"></script>
+<script src="js/panel-convenios.js"></script>
+</body>
+</html>

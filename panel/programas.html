@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programas | Panel administrativo</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#1b2632">
+  <link rel="icon" type="image/png" href="../images/logo-edificios.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+<div class="panel">
+  <aside class="lateral">
+    <a class="lateral__marca" href="inicio.html">
+      <img src="../images/logo-edificios.png" alt="" width="40" height="40">
+      <span>
+        <strong>Cámara de la Construcción</strong>
+        <span>Panel administrativo</span>
+      </span>
+    </a>
+
+    <div>
+      <p class="lateral__titulo">Secciones</p>
+      <nav class="lateral__nav" aria-label="Secciones del panel">
+        <a href="inicio.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+          Resumen
+        </a>
+        <a href="agremiados.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Agremiados
+        </a>
+        <a href="programas.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6v3H9z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+          Programas
+        </a>
+        <a href="convenios.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/></svg>
+          Convenios
+        </a>
+      </nav>
+    </div>
+
+    <div class="lateral__cuenta">
+      <div class="lateral__usuario">
+        <strong data-usuario-correo>Administrador</strong>
+        <span data-usuario-email></span>
+      </div>
+      <button type="button" class="boton-cerrar" data-cerrar-sesion>Cerrar sesión</button>
+      <a class="boton-cerrar" href="../index.html">Ver sitio público</a>
+    </div>
+  </aside>
+
+  <main class="contenido">
+    <header class="cabecera">
+      <div class="cabecera__texto">
+        <h1>Programas</h1>
+        <p>Diagnóstico comunitario y postulaciones sectoriales. Filtra por pregunta, revisa la distribución de respuestas y consulta las respuestas de cada persona.</p>
+      </div>
+    </header>
+
+    <div id="panel-error" class="aviso aviso--error" data-error-panel hidden></div>
+    <div id="panel-cargando" class="cargando">Cargando respuestas de los programas…</div>
+
+    <div class="pestanas" role="tablist" aria-label="Formularios de programas" id="pestanas-programas" hidden>
+      <button type="button" role="tab" id="tab-diagnostico" aria-selected="true" aria-controls="panel-diagnostico" data-pestana="diagnostico">
+        Diagnóstico comunitario
+      </button>
+      <button type="button" role="tab" id="tab-postulacion" aria-selected="false" aria-controls="panel-postulacion" data-pestana="postulacion">
+        Postulaciones sectoriales
+      </button>
+    </div>
+
+    <div class="metricas" id="metricas-programas" hidden></div>
+
+    <section class="tarjeta" id="tarjeta-filtros-programas" hidden>
+      <div class="tarjeta__cabecera">
+        <h2>Filtros y estadísticas</h2>
+        <small id="resumen-programas"></small>
+      </div>
+
+      <div class="barra-herramientas">
+        <div class="campo campo--ancho">
+          <label for="buscar-programas">Buscar</label>
+          <input type="search" id="buscar-programas" placeholder="Sector, parroquia, texto de una respuesta…">
+        </div>
+        <div class="campo">
+          <label for="filtro-parroquia">Parroquia</label>
+          <select id="filtro-parroquia"></select>
+        </div>
+        <div class="campo">
+          <label for="filtro-grupo">Tipo de pregunta</label>
+          <select id="filtro-grupo"></select>
+        </div>
+        <div class="campo">
+          <label for="filtro-pregunta">Pregunta</label>
+          <select id="filtro-pregunta"></select>
+        </div>
+        <div class="campo">
+          <span class="campo__etiqueta">&nbsp;</span>
+          <button type="button" class="boton boton--fantasma" id="btn-limpiar-programas">Limpiar filtros</button>
+        </div>
+      </div>
+
+      <h3 class="mt-2">Distribución de respuestas</h3>
+      <p id="nota-pregunta" class="celda-secundaria mb-1"></p>
+      <div id="barras-pregunta"></div>
+    </section>
+
+    <section class="tarjeta" id="tarjeta-programas" hidden>
+      <div class="tarjeta__cabecera">
+        <h2 id="titulo-tabla-programas">Respuestas por persona</h2>
+        <small>Haz clic en una fila para ver todas sus respuestas</small>
+      </div>
+      <div id="tabla-programas"></div>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="panel-config.js"></script>
+<script src="js/panel-core.js"></script>
+<script src="js/panel-programas.js"></script>
+</body>
+</html>

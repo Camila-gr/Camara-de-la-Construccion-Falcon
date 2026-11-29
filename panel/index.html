@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso administrativo | Cámara de la Construcción del Edo. Falcón</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#1b2632">
+  <link rel="icon" type="image/png" href="../images/logo-edificios.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+  <main class="acceso">
+    <section class="acceso__lado">
+      <div class="acceso__marca">
+        <img src="../images/logo-edificios.png" alt="" width="52" height="52">
+        <span>
+          <strong>Cámara de la Construcción</strong>
+          <span>Falcón · Venezuela</span>
+        </span>
+      </div>
+
+      <div class="acceso__mensaje">
+        <h1>Panel de administración</h1>
+        <p>Consulta los agremiados, las inscripciones al censo de formación técnica y las respuestas de los programas de la Cámara, con filtros y reportes en PDF.</p>
+      </div>
+
+      <p class="acceso__pie">Acceso restringido al personal autorizado de la Cámara de la Construcción del Edo. Falcón.</p>
+    </section>
+
+    <section class="acceso__formulario">
+      <div class="acceso__caja">
+        <h2>Iniciar sesión</h2>
+        <p>Ingresa con la cuenta administrativa asignada.</p>
+
+        <div id="acceso-aviso" class="aviso aviso--error" hidden></div>
+
+        <form id="form-acceso" novalidate>
+          <div class="campo">
+            <label for="acceso-correo">Correo electrónico</label>
+            <input type="email" id="acceso-correo" name="correo" autocomplete="username"
+                   placeholder="admin@camaraconstruccionfalcon.org.ve" required>
+          </div>
+
+          <div class="campo">
+            <label for="acceso-clave">Contraseña</label>
+            <input type="password" id="acceso-clave" name="clave" autocomplete="current-password"
+                   placeholder="Tu contraseña" required>
+          </div>
+
+          <button type="submit" class="boton boton--acento boton--bloque" id="acceso-enviar">
+            Entrar al panel
+          </button>
+        </form>
+
+        <a class="acceso__volver" href="../index.html">← Volver al sitio</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="panel-config.js"></script>
+  <script src="js/panel-acceso.js"></script>
+</body>
+</html>

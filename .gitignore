@@ -7,6 +7,7 @@
 # Configuración con credenciales usada por el sitio
 supabase-config.js
 supabase-config.local.js
+panel/panel-config.js
 
 # Carpetas y archivos del CLI de Supabase
 supabase/
