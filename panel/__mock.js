@@ -45,21 +45,19 @@
         if (ctx.op === "update") res.data = [Object.assign({}, filas[0], ctx.patch)];
         else if (ctx.op === "delete") res.data = [{ id: ctx.filtros[0] ? ctx.filtros[0][1] : "" }];
         else res.data = filas;
-        window.__mockUltimaLlamada = { tabla: tabla, op: ctx.op, patch: ctx.patch || null, filtros: ctx.filtros };
+        window.__mockUltimaLlamada = {
+          tabla: tabla, op: ctx.op, patch: ctx.patch || null, filtros: ctx.filtros
+        };
         return Promise.resolve(res).then(ok, fail);
       }
     };
     return api;
   }
 
-  console.log("MOCK cargado");
-  window.__mockCargado = true;
-
-  window.PANEL_SUPABASE = {
+  var cliente = {
     from: constructor,
     auth: {
       getSession: function () {
-        console.log("MOCK getSession");
         return Promise.resolve({
           data: { session: { user: { id: "u1", email: "admin@test.com" } } }
         });
@@ -67,4 +65,7 @@
       signOut: function () { return Promise.resolve({ error: null }); }
     }
   };
+
+  window.supabase = { createClient: function () { return cliente; } };
+  console.log("MOCK activo");
 })();
