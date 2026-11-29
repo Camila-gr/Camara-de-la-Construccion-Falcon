@@ -1,7 +1,4 @@
-/* =========================================================
-   Cámara de Construcción Falcón — Programas (Supabase RPC Seguro)
-   ========================================================= */
-(function () {
+(function () { 
   "use strict";
 
   var sec = window.CCFSecurity;
@@ -12,9 +9,7 @@
   sec.inicializarHeaderScroll();
   sec.inicializarAnio();
 
-  /* =========================================================
-     LISTAS BLANCAS DE OPCIONES PERMITIDAS
-     ========================================================= */
+  /* LISTAS BLANCAS DE OPCIONES PERMITIDAS */
   var PARROQUIAS = ["Carirubana", "Norte", "Punta Cardón", "Santa Ana"];
   var EDADES = ["18 – 29 años", "30 – 49 años", "50 – 64 años", "65 años o más"];
   var OCUPACIONES = [
@@ -134,9 +129,7 @@
     });
   }
 
-  /* =========================================================
-     DEPENDENCIAS DINÁMICAS EN POSTULACIÓN
-     ========================================================= */
+  /* DEPENDENCIAS DINÁMICAS EN POSTULACIÓN */
   function sincronizarPostulacion(form) {
     if (!form) return;
 
@@ -187,9 +180,7 @@
     }
   });
 
-  /* =========================================================
-     VALIDACIÓN: FORMULARIO 1 — DIAGNÓSTICO
-     ========================================================= */
+  /*VALIDACIÓN: FORMULARIO 1 — DIAGNÓSTICO*/
   function validarDiagnostico(form) {
     var valido = true;
     var primerError = null;
@@ -311,9 +302,7 @@
     return valido;
   }
 
-  /* =========================================================
-     VALIDACIÓN: FORMULARIO 2 — POSTULACIÓN SECTORIAL
-     ========================================================= */
+  /* VALIDACIÓN: FORMULARIO 2 — POSTULACIÓN SECTORIAL */
   function validarPostulacion(form) {
     var valido = true;
     var primerError = null;
@@ -502,9 +491,7 @@
     return valido;
   }
 
-  /* =========================================================
-     INICIALIZACIÓN DE ENVÍOS Y LISTENERS EN TIEMPO REAL
-     ========================================================= */
+  /* INICIALIZACIÓN DE ENVÍOS Y LISTENERS EN TIEMPO REAL */
   var formDiagnostico = document.querySelector("#modal-diagnostico form");
   if (formDiagnostico) {
     limpiarErrorGrupoAlCambiar(formDiagnostico, "diag-cualidades", "diag-cualidades", 2);

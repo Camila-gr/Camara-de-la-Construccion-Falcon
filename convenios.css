@@ -1,7 +1,5 @@
-/* =========================================================
-   Cámara de Construcción Falcón — Hoja de estilos principal
-   Paleta: Crema · Azul marino · Naranja · Terracota
-   ========================================================= */
+/* Cámara de Construcción Falcón — Hoja de estilos principal
+   Paleta: Crema · Azul marino · Naranja · Terracota */
 
 :root {
   /* Azul institucional (estructura, textos y CTA) — Blue Fantastic / Abyssal */
@@ -40,7 +38,7 @@
   --fuente-cuerpo: "Inter", Roboto, "Segoe UI", Arial, sans-serif;
 }
 
-/* ---------- Reset y base ---------- */
+/* Reset y base */
 *,
 *::before,
 *::after {
@@ -109,7 +107,7 @@ hr {
   border-radius: 4px;
 }
 
-/* ---------- Accesibilidad ---------- */
+/* Accesibilidad */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -126,7 +124,7 @@ hr {
   left: 0;
 }
 
-/* ---------- Layout ---------- */
+/* Layout */
 .container {
   width: min(var(--max), 92%);
   margin-inline: auto;
@@ -164,7 +162,7 @@ hr {
 }
 .grid--3 { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
 
-/* ---------- Barra superior ---------- */
+/* Barra superior */
 .topbar {
   background: var(--gris-900);
   color: var(--gris-300);
@@ -197,7 +195,7 @@ hr {
 .topbar a:hover { color: #fff; }
 .topbar svg { width: 15px; height: 15px; }
 
-/* ---------- Encabezado y navegación ---------- */
+/* Encabezado y navegación */
 .site-header {
   position: sticky;
   top: 0;
@@ -323,7 +321,7 @@ hr {
   margin-bottom: 1.1rem;
 }
 
-/* ---------- Tarjetas ---------- */
+/* Tarjetas */
 .tarjeta {
   background: #fff;
   border: 1px solid var(--gris-200);
@@ -361,7 +359,7 @@ hr {
   color: #fff;
 }
 
-/* ---------- Página interior: encabezado ---------- */
+/* Página interior: encabezado */
 .page-hero {
   position: relative;
   overflow: hidden;
@@ -407,7 +405,7 @@ hr {
 
 .servicio-lista .tarjeta__icono { margin-bottom: 0; flex-shrink: 0; }
 
-/* ---------- Pie de página ---------- */
+/* Pie de página */
 .site-footer {
   background: var(--gris-900);
   color: var(--gris-300);
@@ -479,7 +477,7 @@ hr {
 .footer-bottom a { color: var(--gris-400); }
 .footer-bottom a:hover { color: var(--naranja); }
 
-/* ---------- Animaciones de entrada ---------- */
+/* Animaciones de entrada */
 .reveal {
   opacity: 0;
   transform: translateY(calc(32px + var(--paso, 0px)));
@@ -513,7 +511,7 @@ hr {
   }
 }
 
-/* ---------- Botón flotante de WhatsApp ---------- */
+/* Botón flotante de WhatsApp */
 .boton-whatsapp {
   position: fixed;
   right: 1.25rem;
@@ -540,9 +538,7 @@ hr {
   margin-bottom: 0.6rem;
 }
 
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
+/* RESPONSIVE */
 
 @media (max-width: 1024px) {
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -591,9 +587,7 @@ hr {
   .footer-grid { grid-template-columns: 1fr; gap: 1.75rem; }
 }
 
-/* =========================================================
-   VENTANAS FLOTANTES DE FORMULARIOS
-   ========================================================= */
+/* VENTANAS FLOTANTES DE FORMULARIOS */
 body.modal-abierto { overflow: hidden; }
 
 .modal-overlay {
@@ -728,7 +722,7 @@ body.modal-abierto { overflow: hidden; }
   .modal__caja { max-height: 92vh; }
 }
 
-/* ---------- Botones y utilidades ---------- */
+/* Botones y utilidades */
 .lead {
   font-size: 1.1rem;
   color: var(--gris-600);
@@ -736,7 +730,7 @@ body.modal-abierto { overflow: hidden; }
 
 .section--azul .lead { color: rgba(255, 255, 255, 0.85); }
 
-/* ---------- Botones ---------- */
+/* Botones */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -832,9 +826,7 @@ body.modal-abierto { overflow: hidden; }
   .carrusel__punto.is-active { width: 26px; }
 }
 
-/* =========================================================
-   CENSO DE FORMACIÓN (CONVENIOS)
-   ========================================================= */
+/* CENSO DE FORMACIÓN (CONVENIOS) */
 .modal__caja--ancha { width: min(780px, 100%); }
 
 .form-bloque {
@@ -904,7 +896,7 @@ body.modal-abierto { overflow: hidden; }
 .campo input:disabled,
 .campo select:disabled { background: var(--gris-100); color: var(--gris-500); }
 
-/* ---------- Utilidades y seguridad de formularios ---------- */
+/* Utilidades y seguridad de formularios */
 .mt-sm { margin-top: 0.75rem; }
 .mt-1 { margin-top: 0.9rem; }
 .mt-lg { margin-top: 1.5rem; }

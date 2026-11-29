@@ -1,7 +1,5 @@
-/* =========================================================
-   Panel Administrador — Cámara de la Construcción Falcón
-   Misma paleta y tipografías que el sitio público
-   ========================================================= */
+/* Panel Administrador — Cámara de la Construcción Falcón
+   Misma paleta y tipografías que el sitio público */
 
 :root {
   --azul: #2c3b4d;
@@ -80,16 +78,14 @@ button, input, select, textarea {
 
 [hidden] { display: none !important; }
 
-/* =========================================================
-   Estructura general
-   ========================================================= */
+/* Estructura general */
 .panel {
   display: grid;
   grid-template-columns: var(--panel-barra) minmax(0, 1fr);
   min-height: 100vh;
 }
 
-/* ---------- Barra lateral ---------- */
+/* Barra lateral */
 .lateral {
   background: var(--azul-oscuro);
   color: rgba(255, 255, 255, 0.78);
@@ -203,7 +199,7 @@ button, input, select, textarea {
   font-weight: 600;
 }
 
-/* ---------- Contenido ---------- */
+/* Contenido */
 .contenido {
   padding: 1.75rem 2rem 3rem;
   min-width: 0;
@@ -231,9 +227,7 @@ button, input, select, textarea {
   gap: 0.55rem;
 }
 
-/* =========================================================
-   Botones
-   ========================================================= */
+/* Botones */
 .boton {
   display: inline-flex;
   align-items: center;
@@ -297,9 +291,7 @@ button, input, select, textarea {
 
 .boton-cerrar:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
 
-/* =========================================================
-   Tarjetas, métricas y paneles
-   ========================================================= */
+/* Tarjetas, métricas y paneles */
 .tarjeta {
   background: var(--blanco);
   border: 1px solid var(--gris-200);
@@ -373,9 +365,7 @@ button, input, select, textarea {
   align-items: start;
 }
 
-/* =========================================================
-   Controles: búsqueda, filtros, chips
-   ========================================================= */
+/* Controles: búsqueda, filtros, chips */
 .barra-herramientas {
   display: flex;
   flex-wrap: wrap;
@@ -483,9 +473,7 @@ button, input, select, textarea {
   color: var(--verde);
 }
 
-/* =========================================================
-   Tablas
-   ========================================================= */
+/* Tablas */
 .tabla-envoltura {
   overflow-x: auto;
   border: 1px solid var(--gris-200);
@@ -558,9 +546,7 @@ table.tabla tbody tr.fila--clicable { cursor: pointer; }
   display: block;
 }
 
-/* =========================================================
-   Barras de estadísticas
-   ========================================================= */
+/* Barras de estadísticas */
 .lista-barras { display: grid; gap: 0.6rem; }
 
 .barra-estadistica { display: grid; gap: 0.25rem; }
@@ -605,9 +591,7 @@ table.tabla tbody tr.fila--clicable { cursor: pointer; }
 
 .lista-barras__vacio { color: var(--gris-500); font-size: 0.85rem; }
 
-/* =========================================================
-   Pestañas
-   ========================================================= */
+/* Pestañas */
 .pestanas {
   display: inline-flex;
   gap: 0.25rem;
@@ -635,9 +619,7 @@ table.tabla tbody tr.fila--clicable { cursor: pointer; }
   box-shadow: var(--sombra-suave);
 }
 
-/* =========================================================
-   Avisos
-   ========================================================= */
+/* Avisos */
 .aviso {
   display: flex;
   gap: 0.7rem;
@@ -672,9 +654,7 @@ table.tabla tbody tr.fila--clicable { cursor: pointer; }
   font-size: 0.82em;
 }
 
-/* =========================================================
-   Modal / detalle
-   ========================================================= */
+/* Modal / detalle */
 .modal {
   position: fixed;
   inset: 0;
@@ -776,9 +756,7 @@ table.tabla tbody tr.fila--clicable { cursor: pointer; }
   margin-bottom: 0.5rem;
 }
 
-/* =========================================================
-   Avisos flotantes
-   ========================================================= */
+/* Avisos flotantes */
 .toast {
   position: fixed;
   right: 1.25rem;
@@ -820,9 +798,7 @@ table.tabla tbody tr.fila--clicable { cursor: pointer; }
 
 @keyframes girar { to { transform: rotate(360deg); } }
 
-/* =========================================================
-   Pantalla de acceso
-   ========================================================= */
+/* Pantalla de acceso */
 .acceso {
   min-height: 100vh;
   display: grid;
@@ -935,9 +911,7 @@ table.tabla tbody tr.fila--clicable { cursor: pointer; }
 
 .acceso__volver:hover { color: var(--terracota); }
 
-/* =========================================================
-   Responsive
-   ========================================================= */
+/* Responsive */
 @media (max-width: 1024px) {
   .panel { grid-template-columns: 1fr; }
 
@@ -984,9 +958,7 @@ table.tabla tbody tr.fila--clicable { cursor: pointer; }
   .campo { min-width: 0; }
 }
 
-/* =========================================================
-   Acciones por registro y formulario de edición
-   ========================================================= */
+/* Acciones por registro y formulario de edición */
 .acciones-fila {
   display: flex;
   flex-wrap: wrap;
@@ -1030,9 +1002,7 @@ table.tabla tbody tr.fila--clicable { cursor: pointer; }
   color: var(--gris-500);
 }
 
-/* =========================================================
-   Vistas móviles
-   ========================================================= */
+/* Vistas móviles */
 @media (max-width: 760px) {
   .lateral {
     display: grid;

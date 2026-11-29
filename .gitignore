@@ -1,9 +1,9 @@
-# ===== Variables de entorno / credenciales =====
+# Variables de entorno / credenciales
 .env
 .env.*
 !.env.example
 
-# ===== Supabase =====
+# Supabase
 # Configuración con credenciales usada por el sitio
 supabase-config.js
 supabase-config.local.js
@@ -19,10 +19,10 @@ supabase/.temp/
 supabase/functions/**/.env
 *.supabase.*
 
-# ===== Dependencias =====
+# Dependencias
 node_modules/
 
-# ===== Sistema / editor =====
+# Sistema / editor
 .DS_Store
 Thumbs.db
 desktop.ini

@@ -1,6 +1,4 @@
-/* =========================================================
-   Panel Administrador — Resumen general
-   ========================================================= */
+/* Panel Administrador — Resumen general */
 (function () {
   "use strict";
 

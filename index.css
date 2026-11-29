@@ -1,7 +1,5 @@
-/* =========================================================
-   Cámara de Construcción Falcón — Hoja de estilos principal
-   Paleta: Crema · Azul marino · Naranja · Terracota
-   ========================================================= */
+/* Cámara de Construcción Falcón — Hoja de estilos principal
+   Paleta: Crema · Azul marino · Naranja · Terracota */
 
 :root {
   /* Azul institucional (estructura, textos y CTA) — Blue Fantastic / Abyssal */
@@ -40,7 +38,7 @@
   --fuente-cuerpo: "Inter", Roboto, "Segoe UI", Arial, sans-serif;
 }
 
-/* ---------- Reset y base ---------- */
+/* Reset y base */
 *,
 *::before,
 *::after {
@@ -109,7 +107,7 @@ hr {
   border-radius: 4px;
 }
 
-/* ---------- Accesibilidad ---------- */
+/* Accesibilidad */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -126,7 +124,7 @@ hr {
   left: 0;
 }
 
-/* ---------- Layout ---------- */
+/* Layout */
 .container {
   width: min(var(--max), 92%);
   margin-inline: auto;
@@ -175,7 +173,7 @@ hr {
 .grid--2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 .grid--3 { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
 
-/* ---------- Barra superior ---------- */
+/* Barra superior */
 .topbar {
   background: var(--gris-900);
   color: var(--gris-300);
@@ -208,7 +206,7 @@ hr {
 .topbar a:hover { color: #fff; }
 .topbar svg { width: 15px; height: 15px; }
 
-/* ---------- Encabezado y navegación ---------- */
+/* Encabezado y navegación */
 .site-header {
   position: sticky;
   top: 0;
@@ -325,7 +323,7 @@ hr {
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
-/* ---------- Hero (Inicio) ---------- */
+/* Hero (Inicio) */
 .hero {
   position: relative;
   overflow: hidden;
@@ -342,7 +340,7 @@ hr {
   pointer-events: none;
 }
 
-/* ---------- Edificios del hero: el skyline respira ---------- */
+/* Edificios del hero: el skyline respira */
 @keyframes edificio-crece {
   from {
     transform: scaleY(1);
@@ -407,7 +405,7 @@ hr {
 }
 .hero__confianza svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-/* ---------- Estadísticas ---------- */
+/* Estadísticas */
 .estadisticas {
   position: relative;
   z-index: 2;
@@ -446,7 +444,7 @@ hr {
   font-weight: 600;
 }
 
-/* ---------- Tarjetas ---------- */
+/* Tarjetas */
 .tarjeta {
   background: #fff;
   border: 1px solid var(--gris-200);
@@ -515,7 +513,7 @@ hr {
 .mv__item .tarjeta__icono { margin-bottom: 0.9rem; }
 .mv__item p { color: var(--gris-600); margin: 0; }
 
-/* ---------- Línea de tiempo (historia) ---------- */
+/* Línea de tiempo (historia) */
 .tiempo {
   list-style: none;
   margin: 0;
@@ -562,7 +560,7 @@ hr {
 
 .servicio-lista .tarjeta__icono { margin-bottom: 0; flex-shrink: 0; }
 
-/* ---------- Aliados ---------- */
+/* Aliados */
 .aliados {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -589,7 +587,7 @@ hr {
 .aliado svg { width: 26px; height: 26px; color: var(--gris-400); }
 .aliado:hover svg { color: var(--azul); }
 
-/* ---------- Pie de página ---------- */
+/* Pie de página */
 .site-footer {
   background: var(--gris-900);
   color: var(--gris-300);
@@ -661,7 +659,7 @@ hr {
 .footer-bottom a { color: var(--gris-400); }
 .footer-bottom a:hover { color: var(--naranja); }
 
-/* ---------- Conoce al presidente ---------- */
+/* Conoce al presidente */
 .presidente {
   display: grid;
   grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
@@ -710,7 +708,7 @@ hr {
   .presidente__texto li { text-align: justify; }
 }
 
-/* ---------- Animaciones de entrada ---------- */
+/* Animaciones de entrada */
 .reveal {
   opacity: 0;
   transform: translateY(calc(20px + var(--paso, 0px)));
@@ -733,7 +731,7 @@ hr {
   transform: translateY(calc(var(--paso, 0px) - 5px));
 }
 
-/* ---------- Botón flotante de WhatsApp ---------- */
+/* Botón flotante de WhatsApp */
 .boton-whatsapp {
   position: fixed;
   right: 1.25rem;
@@ -763,9 +761,7 @@ hr {
   margin-bottom: 1.25rem;
 }
 
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
+/* RESPONSIVE */
 
 @media (max-width: 1024px) {
   .footer-grid { grid-template-columns: 1fr 1fr; }

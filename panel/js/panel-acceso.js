@@ -1,6 +1,4 @@
-/* =========================================================
-   Panel Administrador — Inicio de sesión
-   ========================================================= */
+/* Panel Administrador — Inicio de sesión */
 (function () {
   "use strict";
 

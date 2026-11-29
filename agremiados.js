@@ -1,7 +1,4 @@
-/* =========================================================
-   Cámara de Construcción Falcón — Agremiados (Supabase RPC Seguro)
-   ========================================================= */
-(function () {
+(function () { 
   "use strict";
 
   var sec = window.CCFSecurity;

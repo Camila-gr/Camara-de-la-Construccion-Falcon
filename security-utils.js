@@ -1,8 +1,5 @@
-/* =========================================================
-   Cámara de Construcción Falcón — Utilidades de Seguridad y UI
-   ========================================================= */
 (function (globalScope) {
-  "use strict";
+  "use strict"; 
 
   // Caracteres de control ASCII, marcas bidireccionales (Trojan Source) e invisibles
   var RE_CONTROL_UNSAFE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200D\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
@@ -237,9 +234,7 @@
     return { valido: true, valor: limpia, mensaje: "" };
   }
 
-  /* =========================================================
-     ANTI-BOT Y LIMITACIÓN DE TASA EN CLIENTE
-     ========================================================= */
+  /* ANTI-BOT Y LIMITACIÓN DE TASA EN CLIENTE */
   function marcarInicioFormulario(form) {
     if (!form) return;
     tiemposApertura.set(form, Date.now());
@@ -337,9 +332,7 @@
     guardarHistorialEnvios(claveLimite, recientes);
   }
 
-  /* =========================================================
-     INTERFAZ DE USUARIO SEGURA (SIN innerHTML)
-     ========================================================= */
+  /* INTERFAZ DE USUARIO SEGURA (SIN innerHTML) */
   function inicializarMenuMovil() {
     var toggle = document.querySelector(".nav-toggle");
     var nav = document.querySelector(".main-nav");

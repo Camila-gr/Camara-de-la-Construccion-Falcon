@@ -1,6 +1,4 @@
-/* =========================================================
-   Panel Administrador — Convenios (Censo de formación técnica)
-   ========================================================= */
+/* Panel Administrador — Convenios (Censo de formación técnica) */
 (function () {
   "use strict";
 
@@ -88,7 +86,7 @@
     return lista;
   }
 
-  /* ---------- Métricas ---------- */
+  /* Métricas */
   function pintarMetricas() {
     var areas = claveUnica(recolectar(registros, areasDe)).length;
     var bachilleres = registros.filter(function (fila) {
@@ -119,7 +117,7 @@
     return salida;
   }
 
-  /* ---------- Estadísticas ---------- */
+  /* Estadísticas */
   function pintarEstadisticas() {
     P.barras(barrasAreas, contar(recolectar(registros, areasDe)), registros.length || 1, function (area) {
       estado.area = estado.area === area ? "" : area;
@@ -137,7 +135,7 @@
     bloques.hidden = false;
   }
 
-  /* ---------- Filtros ---------- */
+  /* Filtros */
   function llenarSelect(select, valores, etiquetaTodos) {
     var actual = select.value;
     select.innerHTML = "";
@@ -161,7 +159,7 @@
     estado.modalidad = filtroModalidad.value;
   }
 
-  /* ---------- Tabla ---------- */
+  /* Tabla */
   function pintarTabla() {
     var filas = filtrados();
     var partes = [];
@@ -211,7 +209,7 @@
     });
   }
 
-  /* ---------- Detalle ---------- */
+  /* Detalle */
   var ORDEN_DETALLE = [
     "nombres", "apellidos", "cedula", "nacimiento", "fecha_nacimiento", "direccion",
     "telefono", "correo", "bachiller", "serial_titulo", "anio_egreso",
@@ -275,7 +273,7 @@
     });
   }
 
-  /* ---------- PDF ---------- */
+  /* PDF */
   function pdfListo() {
     if (window.PanelPDF && window.PanelPDF.disponible()) return true;
     P.toast("La librería de PDF no está disponible. Revisa tu conexión.", "error");
@@ -472,7 +470,7 @@
     PDF.guardar(docArea, "inscritos-" + estado.area);
   }
 
-  /* ---------- Edición y eliminación ---------- */
+  /* Edición y eliminación */
   function refrescar() {
     if (!registros.length) {
       metricas.hidden = true;
@@ -513,7 +511,7 @@
     P.eliminarRegistro("convenios_censo", fila, quitarRegistro);
   }
 
-  /* ---------- Eventos ---------- */
+  /* Eventos */
   buscador.addEventListener("input", P.debounce(function () {
     estado.busqueda = buscador.value.trim();
     pintarTabla();
@@ -548,7 +546,7 @@
   btnPdfGeneral.addEventListener("click", generarPdfGeneral);
   btnPdfArea.addEventListener("click", generarPdfArea);
 
-  /* ---------- Arranque ---------- */
+  /* Arranque */
   P.iniciar()
     .then(function () { return P.cargarTabla("convenios_censo"); })
     .then(function (filas) {

@@ -1,6 +1,4 @@
-/* =========================================================
-   Cámara de Construcción Falcón — Convenios (Supabase RPC Seguro)
-   ========================================================= */
+/* Cámara de Construcción Falcón — Convenios (Supabase RPC Seguro) */
 (function () {
   "use strict";
 
@@ -13,7 +11,7 @@
   sec.inicializarReveal();
   sec.inicializarAnio();
 
-  /* ---------- Carrusel de imágenes del convenio ---------- */
+  /* Carrusel de imágenes del convenio */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var carrusel = document.querySelector("[data-carrusel]");
   if (carrusel) {
@@ -74,9 +72,7 @@
     iniciar();
   }
 
-  /* =========================================================
-     LISTAS BLANCAS Y REGLAS DE VALIDACIÓN — CENSO LUZ
-     ========================================================= */
+  /* LISTAS BLANCAS Y REGLAS DE VALIDACIÓN — CENSO LUZ */
   var PERMITIDOS_SI_NO = ["si", "no"];
   var PERMITIDOS_MODALIDAD = ["Presencial", "Semipresencial / Virtual"];
   var PERMITIDOS_TURNO = ["Mañana", "Tarde", "Fines de semana"];

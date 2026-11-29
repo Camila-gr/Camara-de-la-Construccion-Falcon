@@ -1,8 +1,6 @@
-/* =========================================================
-   Genera supabase-config.js seguro a partir de .env o
+/* Genera supabase-config.js seguro a partir de .env o
    Variables de Entorno de Vercel.
-   Uso:  npm run config  /  npm run build
-   ========================================================= */
+   Uso:  npm run config  /  npm run build */
 try {
   require("dotenv").config({ quiet: true });
 } catch (_) {
@@ -32,12 +30,10 @@ if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)) {
   );
 }
 
-const contenido = `/* =========================================================
-   Configuración Centralizada y Segura de Supabase
+const contenido = `/* Configuración Centralizada y Segura de Supabase
 
    ARCHIVO GENERADO — no editar a mano.
-   Cambia las variables en .env (local) o Vercel y ejecuta: npm run build
-   ========================================================= */
+   Cambia las variables en .env (local) o Vercel y ejecuta: npm run build */
 (function (globalScope) {
   "use strict";
 
@@ -112,13 +108,11 @@ const destino = path.join(__dirname, "supabase-config.js");
 fs.writeFileSync(destino, contenido, "utf8");
 console.log("OK: supabase-config.js seguro generado correctamente.");
 
-/* ---------- Configuración del panel administrador ---------- */
-const contenidoPanel = `/* =========================================================
-   Panel Administrador — Configuración de Supabase
+/* Configuración del panel administrador */
+const contenidoPanel = `/* Panel Administrador — Configuración de Supabase
 
    ARCHIVO GENERADO — no editar a mano.
-   Cambia las variables en .env (local) o Vercel y ejecuta: npm run build
-   ========================================================= */
+   Cambia las variables en .env (local) o Vercel y ejecuta: npm run build */
 (function (globalScope) {
   "use strict";
 

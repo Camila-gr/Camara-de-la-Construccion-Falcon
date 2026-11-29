@@ -1,7 +1,5 @@
-/* =========================================================
-   Cámara de Construcción Falcón — Hoja de estilos principal
-   Paleta: Crema · Azul marino · Naranja · Terracota
-   ========================================================= */
+/* Cámara de Construcción Falcón — Hoja de estilos principal
+   Paleta: Crema · Azul marino · Naranja · Terracota */
 
 :root {
   /* Azul institucional (estructura, textos y CTA) — Blue Fantastic / Abyssal */
@@ -40,7 +38,7 @@
   --fuente-cuerpo: "Inter", Roboto, "Segoe UI", Arial, sans-serif;
 }
 
-/* ---------- Reset y base ---------- */
+/* Reset y base */
 *,
 *::before,
 *::after {
@@ -109,7 +107,7 @@ hr {
   border-radius: 4px;
 }
 
-/* ---------- Accesibilidad ---------- */
+/* Accesibilidad */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -126,7 +124,7 @@ hr {
   left: 0;
 }
 
-/* ---------- Layout ---------- */
+/* Layout */
 .container {
   width: min(var(--max), 92%);
   margin-inline: auto;
@@ -165,7 +163,7 @@ hr {
 
 .section--azul .lead { color: rgba(255, 255, 255, 0.85); }
 
-/* ---------- Botones ---------- */
+/* Botones */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -193,7 +191,7 @@ hr {
 }
 .btn--primario:hover { background: #f2a452; color: var(--azul-oscuro); }
 
-/* ---------- Barra superior ---------- */
+/* Barra superior */
 .topbar {
   background: var(--gris-900);
   color: var(--gris-300);
@@ -226,7 +224,7 @@ hr {
 .topbar a:hover { color: #fff; }
 .topbar svg { width: 15px; height: 15px; }
 
-/* ---------- Encabezado y navegación ---------- */
+/* Encabezado y navegación */
 .site-header {
   position: sticky;
   top: 0;
@@ -378,7 +376,7 @@ hr {
   background: var(--azul-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b57a4' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 62% no-repeat;
 }
 
-/* ---------- Página interior: encabezado ---------- */
+/* Página interior: encabezado */
 .page-hero {
   position: relative;
   overflow: hidden;
@@ -420,9 +418,7 @@ hr {
   font-size: 1.05rem;
 }
 
-/* =========================================================
-   PROGRAMA ESCUDO — sello a la izquierda, texto a la derecha
-   ========================================================= */
+/* PROGRAMA ESCUDO — sello a la izquierda, texto a la derecha */
 .programa-escudo {
   display: flex;
   align-items: center;
@@ -464,7 +460,7 @@ hr {
   }
 }
 
-/* ---------- Pie de página ---------- */
+/* Pie de página */
 .site-footer {
   background: var(--gris-900);
   color: var(--gris-300);
@@ -536,7 +532,7 @@ hr {
 .footer-bottom a { color: var(--gris-400); }
 .footer-bottom a:hover { color: var(--naranja); }
 
-/* ---------- Animaciones de entrada ---------- */
+/* Animaciones de entrada */
 .reveal {
   opacity: 0;
   transform: translateY(calc(32px + var(--paso, 0px)));
@@ -577,9 +573,7 @@ hr {
   }
 }
 
-/* =========================================================
-   DOS FORMULARIOS LADO A LADO (escritorio)
-   ========================================================= */
+/* DOS FORMULARIOS LADO A LADO (escritorio) */
 .programas-cta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -628,7 +622,7 @@ hr {
   .programas-cta > .programa-bloque:nth-child(2) { transition-delay: 0s; }
 }
 
-/* ---------- Botón flotante de WhatsApp ---------- */
+/* Botón flotante de WhatsApp */
 .boton-whatsapp {
   position: fixed;
   right: 1.25rem;
@@ -658,9 +652,7 @@ hr {
   margin-bottom: 1.25rem;
 }
 
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
+/* RESPONSIVE */
 
 @media (max-width: 1024px) {
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -715,9 +707,7 @@ hr {
   .formulario__pie .btn { width: 100%; }
 }
 
-/* =========================================================
-   VENTANAS FLOTANTES DE FORMULARIOS
-   ========================================================= */
+/* VENTANAS FLOTANTES DE FORMULARIOS */
 body.modal-abierto { overflow: hidden; }
 
 .modal-overlay {
@@ -852,7 +842,7 @@ body.modal-abierto { overflow: hidden; }
   .modal__caja { max-height: 92vh; }
 }
 
-/* ---------- Campos compuestos (radios, checks) ---------- */
+/* Campos compuestos (radios, checks) */
 .form-bloque {
   grid-column: 1 / -1;
   margin: 1.5rem 0 0.85rem;
@@ -902,7 +892,7 @@ fieldset.campo { border: 0; padding: 0; margin: 0; min-width: 0; }
 .servicio-lista__acciones { display: flex; justify-content: flex-end; margin-top: 0.85rem; }
 .btn--chico { padding: 0.5rem 1rem; font-size: 0.82rem; }
 
-/* ---------- Utilidades y seguridad de formularios ---------- */
+/* Utilidades y seguridad de formularios */
 .mt-1 { margin-top: 0.9rem; }
 .mt-lg { margin-top: 1.5rem; }
 .is-hidden { display: none; }

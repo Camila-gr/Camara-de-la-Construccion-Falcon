@@ -1,5 +1,4 @@
-/* =========================================================
-   Panel Administrador — Cámara de la Construcción Falcón
+/* Panel Administrador — Cámara de la Construcción Falcón
 
    EJECUTAR UNA SOLA VEZ en Supabase:
    Dashboard -> SQL Editor -> New query -> pegar todo -> Run.
@@ -19,10 +18,9 @@
    El público (anon) sigue sin poder leer ni modificar nada:
    los formularios del sitio continúan escribiendo por RPC.
 
-   Es idempotente: se puede volver a ejecutar sin romper nada.
-   ========================================================= */
+   Es idempotente: se puede volver a ejecutar sin romper nada. */
 
-/* ---------- 1. Tabla de administradores ---------- */
+/* 1. Tabla de administradores */
 create table if not exists public.panel_admins (
   user_id    uuid primary key references auth.users (id) on delete cascade,
   correo     text,
@@ -35,7 +33,7 @@ alter table public.panel_admins enable row level security;
 grant select on public.panel_admins to authenticated;
 revoke all on public.panel_admins from anon;
 
-/* ---------- 2. Verificación de administrador ---------- */
+/* 2. Verificación de administrador */
 create or replace function public.es_panel_admin()
 returns boolean
 language sql
@@ -59,7 +57,7 @@ create policy panel_admins_lectura_propia
   to authenticated
   using (user_id = auth.uid());
 
-/* ---------- 3. Lectura de los formularios ---------- */
+/* 3. Lectura de los formularios */
 do $$
 declare
   tabla text;
@@ -88,7 +86,7 @@ begin
   end loop;
 end $$;
 
-/* ---------- 4. Edición y eliminación desde el panel ---------- */
+/* 4. Edición y eliminación desde el panel */
 do $$
 declare
   tabla text;

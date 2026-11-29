@@ -1,7 +1,5 @@
-/* =========================================================
-   Panel Administrador — Generación de PDF
-   Usa jsPDF + jspdf-autotable (cargados desde CDN fijo)
-   ========================================================= */
+/* Panel Administrador — Generación de PDF
+   Usa jsPDF + jspdf-autotable (cargados desde CDN fijo) */
 (function (global) {
   "use strict";
 

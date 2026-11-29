@@ -1,6 +1,4 @@
-/* =========================================================
-   Panel Administrador — Agremiados
-   ========================================================= */
+/* Panel Administrador — Agremiados */
 (function () {
   "use strict";
 
@@ -48,7 +46,7 @@
       "Todavía no hay agremiados registrados en la base de datos.");
   }
 
-  /* ---------- Métricas y chips ---------- */
+  /* Métricas y chips */
   function pintarMetricas() {
     var total = registros.length;
     var empresas = registros.filter(function (f) { return coincideCategoria(categoriaDe(f), "empresa"); }).length;
@@ -95,7 +93,7 @@
     });
   }
 
-  /* ---------- Tabla ---------- */
+  /* Tabla */
   function pintarTabla() {
     var filas = filtrados();
 
@@ -129,7 +127,7 @@
     });
   }
 
-  /* ---------- Detalle ---------- */
+  /* Detalle */
   function abrirDetalle(fila) {
     var vistos = Object.create(null);
     var lista = P.crear("dl", { clase: "detalle-lista" });
@@ -186,7 +184,7 @@
     });
   }
 
-  /* ---------- PDF ---------- */
+  /* PDF */
   function generarPdf(categoria) {
     if (!window.PanelPDF || !window.PanelPDF.disponible()) {
       P.toast("La librería de PDF no está disponible. Revisa tu conexión.", "error");
@@ -255,7 +253,7 @@
     PDF.guardar(doc, "agremiados-" + (tituloFiltro || "todas"));
   }
 
-  /* ---------- Edición y eliminación ---------- */
+  /* Edición y eliminación */
   function refrescar() {
     if (!registros.length) {
       metricas.hidden = true;
@@ -294,7 +292,7 @@
     P.eliminarRegistro("agremiados", fila, quitarRegistro);
   }
 
-  /* ---------- Eventos ---------- */
+  /* Eventos */
   buscador.addEventListener("input", P.debounce(function () {
     estado.busqueda = buscador.value.trim();
     pintarTabla();
@@ -304,7 +302,7 @@
     generarPdf(estado.categoria);
   });
 
-  /* ---------- Arranque ---------- */
+  /* Arranque */
   P.iniciar()
     .then(function () { return P.cargarTabla("agremiados"); })
     .then(function (filas) {

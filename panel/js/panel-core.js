@@ -1,17 +1,13 @@
-/* =========================================================
-   Panel Administrador — Núcleo compartido
-   Sesión, acceso a datos, utilidades de interfaz y tablas.
-   ========================================================= */
+/* Panel Administrador — Núcleo compartido
+   Sesión, acceso a datos, utilidades de interfaz y tablas. */
 (function (global) {
   "use strict";
 
   var sb = global.PANEL_SUPABASE;
   var cfg = global.PANEL_CONFIG;
 
-  /* =========================================================
-     Etiquetas legibles para las columnas de la base de datos
-     (se aceptan tanto "campo" como "p_campo")
-     ========================================================= */
+  /* Etiquetas legibles para las columnas de la base de datos
+   (se aceptan tanto "campo" como "p_campo") */
   var ETIQUETAS = {
     id: "ID",
     creado_en: "Fecha de registro",
@@ -103,9 +99,7 @@
     "direccion", "rif", "registro_o_titulo", "registro_mercantil"
   ];
 
-  /* =========================================================
-     Utilidades básicas
-     ========================================================= */
+  /* Utilidades básicas */
   function crear(tag, props, hijos) {
     var nodo = document.createElement(tag);
     if (props) {
@@ -259,9 +253,7 @@
     };
   }
 
-  /* =========================================================
-     Mensajes
-     ========================================================= */
+  /* Mensajes */
   function errorAmigable(err) {
     var mensaje = (err && (err.message || err.error_description || err.msg)) || "";
     var codigo = err && (err.code || err.status || err.error_code);
@@ -309,9 +301,7 @@
     contenedor.appendChild(crear("div", { texto: mensaje }));
   }
 
-  /* =========================================================
-     Modal
-     ========================================================= */
+  /* Modal */
   function modal(opciones) {
     var previo = document.querySelector(".modal");
     if (previo) previo.remove();
@@ -368,9 +358,7 @@
     return cerrar;
   }
 
-  /* =========================================================
-     Tabla con paginación progresiva
-     ========================================================= */
+  /* Tabla con paginación progresiva */
   function tabla(contenedor, opciones) {
     if (!contenedor) return;
     contenedor.innerHTML = "";
@@ -456,9 +444,7 @@
     pintar();
   }
 
-  /* =========================================================
-     Edición y eliminación de registros
-     ========================================================= */
+  /* Edición y eliminación de registros */
   var CLAVES_NO_EDITABLES = ["id", "uuid", "registro_id", "creado_en", "created_at"];
 
   function serializarCampo(dato) {
@@ -716,9 +702,7 @@
     ];
   }
 
-  /* =========================================================
-     Barras de estadísticas
-     ========================================================= */
+  /* Barras de estadísticas */
   function barras(contenedor, datos, total, alSeleccionar, seleccionado) {
     if (!contenedor) return;
     contenedor.innerHTML = "";
@@ -762,9 +746,7 @@
     contenedor.appendChild(lista);
   }
 
-  /* =========================================================
-     Métricas
-     ========================================================= */
+  /* Métricas */
   function metricas(contenedor, lista) {
     if (!contenedor) return;
     contenedor.innerHTML = "";
@@ -777,9 +759,7 @@
     });
   }
 
-  /* =========================================================
-     Acceso a datos
-     ========================================================= */
+  /* Acceso a datos */
   var PAGINA = 1000;
   var LIMITE_SEGURIDAD = 50000;
 
@@ -808,9 +788,7 @@
     return traer();
   }
 
-  /* =========================================================
-     Sesión
-     ========================================================= */
+  /* Sesión */
   var sesionActual = null;
 
   function redirigirAcceso(motivo) {

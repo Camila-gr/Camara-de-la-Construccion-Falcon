@@ -1,10 +1,8 @@
-/* =========================================================
-   Cámara de Construcción Falcón — Interacciones del sitio
-   ========================================================= */
+/* Cámara de Construcción Falcón — Interacciones del sitio */
 (function () {
   "use strict";
 
-  /* ---------- Menú móvil ---------- */
+  /* Menú móvil */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".main-nav");
 
@@ -47,7 +45,7 @@
     });
   }
 
-  /* ---------- Sombra del encabezado al desplazar ---------- */
+  /* Sombra del encabezado al desplazar */
   var header = document.querySelector(".site-header");
   if (header) {
     var alDesplazar = function () {
@@ -57,7 +55,7 @@
     window.addEventListener("scroll", alDesplazar, { passive: true });
   }
 
-  /* ---------- Animaciones de entrada (respetan movimiento reducido) ---------- */
+  /* Animaciones de entrada (respetan movimiento reducido) */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var elementos = document.querySelectorAll(".reveal");
 
@@ -80,7 +78,7 @@
     }
   }
 
-  /* ---------- Año del pie de página ---------- */
+  /* Año del pie de página */
   var anio = document.querySelector("[data-anio]");
   if (anio) anio.textContent = new Date().getFullYear();
 

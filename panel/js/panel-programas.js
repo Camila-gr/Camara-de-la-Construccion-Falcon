@@ -1,7 +1,5 @@
-/* =========================================================
-   Panel Administrador — Programas
-   Diagnóstico comunitario y postulaciones sectoriales.
-   ========================================================= */
+/* Panel Administrador — Programas
+   Diagnóstico comunitario y postulaciones sectoriales. */
 (function () {
   "use strict";
 
@@ -84,9 +82,7 @@
   var cache = { diagnostico: null, postulacion: null };
   var preguntasPorTabla = {};
 
-  /* =========================================================
-     Utilidades de datos
-     ========================================================= */
+  /* Utilidades de datos */
   function registrosActuales() {
     return cache[estado.pestana] || [];
   }
@@ -140,9 +136,7 @@
       .sort(function (a, b) { return b.conteo - a.conteo; });
   }
 
-  /* =========================================================
-     Preguntas disponibles
-     ========================================================= */
+  /* Preguntas disponibles */
   function calcularPreguntas(filas) {
     var claves = Object.create(null);
     filas.forEach(function (fila) {
@@ -184,9 +178,7 @@
     return null;
   }
 
-  /* =========================================================
-     Filtros
-     ========================================================= */
+  /* Filtros */
   function filasFiltradas(ignorarRespuesta) {
     var pregunta = preguntaActual();
 
@@ -203,9 +195,7 @@
     });
   }
 
-  /* =========================================================
-     Métricas
-     ========================================================= */
+  /* Métricas */
   function pintarMetricas() {
     var filas = registrosActuales();
     var parroquias = claveUnica(filas.map(parroquiaDe).filter(Boolean));
@@ -243,9 +233,7 @@
     metricas.hidden = false;
   }
 
-  /* =========================================================
-     Selectores
-     ========================================================= */
+  /* Selectores */
   function llenarParroquias() {
     var valores = claveUnica(registrosActuales().map(parroquiaDe).filter(Boolean)).sort();
     filtroParroquia.innerHTML = "";
@@ -299,9 +287,7 @@
     }
   }
 
-  /* =========================================================
-     Estadísticas de la pregunta
-     ========================================================= */
+  /* Estadísticas de la pregunta */
   function pintarEstadisticas() {
     var pregunta = preguntaActual();
 
@@ -336,9 +322,7 @@
     }, estado.respuesta);
   }
 
-  /* =========================================================
-     Tabla
-     ========================================================= */
+  /* Tabla */
   function columnasTabla() {
     if (estado.pestana === "diagnostico") {
       return [
@@ -441,9 +425,7 @@
     });
   }
 
-  /* =========================================================
-     Detalle de una respuesta
-     ========================================================= */
+  /* Detalle de una respuesta */
   function abrirDetalle(fila) {
     var contenedor = P.crear("div");
     var grupos = Object.create(null);
@@ -498,9 +480,7 @@
     });
   }
 
-  /* =========================================================
-     Edición y eliminación de respuestas
-     ========================================================= */
+  /* Edición y eliminación de respuestas */
   function reemplazarRegistro(nueva) {
     var nombre = estado.pestana;
     var id = P.idDe(nueva);
@@ -529,9 +509,7 @@
     P.eliminarRegistro(TABLAS[estado.pestana], fila, quitarRegistro, nombrePersona(fila));
   }
 
-  /* =========================================================
-     Pestañas
-     ========================================================= */
+  /* Pestañas */
   function marcarPestana() {
     pestanas.querySelectorAll("[data-pestana]").forEach(function (boton) {
       var activo = boton.dataset.pestana === estado.pestana;
@@ -597,9 +575,7 @@
     tarjetaTabla.hidden = false;
   }
 
-  /* =========================================================
-     Eventos
-     ========================================================= */
+  /* Eventos */
   pestanas.querySelectorAll("[data-pestana]").forEach(function (boton) {
     boton.addEventListener("click", function () {
       if (boton.dataset.pestana === estado.pestana) return;
@@ -652,9 +628,7 @@
     pintarTabla();
   });
 
-  /* =========================================================
-     Arranque
-     ========================================================= */
+  /* Arranque */
   P.iniciar()
     .then(function () {
       pestanas.hidden = false;
