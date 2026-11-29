@@ -942,7 +942,9 @@ table.tabla tbody tr.fila--clicable { cursor: pointer; }
   .panel { grid-template-columns: 1fr; }
 
   .lateral {
-    position: static;
+    position: sticky;
+    top: 0;
+    z-index: 60;
     height: auto;
     flex-direction: row;
     align-items: center;
@@ -980,6 +982,222 @@ table.tabla tbody tr.fila--clicable { cursor: pointer; }
   .detalle-lista dd { padding-top: 0; }
   .barra-herramientas { flex-direction: column; align-items: stretch; }
   .campo { min-width: 0; }
+}
+
+/* =========================================================
+   Acciones por registro y formulario de edición
+   ========================================================= */
+.acciones-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.celda-acciones { white-space: nowrap; }
+
+.form-editar { display: grid; gap: 0.85rem; }
+.form-editar .campo { min-width: 0; }
+
+.form-editar .campo input,
+.form-editar .campo select,
+.form-editar .campo textarea {
+  width: 100%;
+  padding: 0.58rem 0.8rem;
+  border: 1px solid var(--gris-300);
+  border-radius: var(--radio-sm);
+  background: var(--blanco);
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-editar .campo textarea {
+  min-height: 4.6rem;
+  resize: vertical;
+  line-height: 1.45;
+  font-family: var(--fuente-cuerpo);
+}
+
+.form-editar .campo input:focus,
+.form-editar .campo select:focus,
+.form-editar .campo textarea:focus {
+  border-color: var(--terracota);
+  box-shadow: 0 0 0 3px rgba(163, 81, 57, 0.15);
+}
+
+.form-editar__nota {
+  font-size: 0.78rem;
+  color: var(--gris-500);
+}
+
+/* =========================================================
+   Vistas móviles
+   ========================================================= */
+@media (max-width: 760px) {
+  .lateral {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "marca cuenta"
+      "nav nav";
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.7rem 0.9rem 0.6rem;
+  }
+
+  .lateral > div { display: contents; }
+
+  .lateral__marca { grid-area: marca; min-width: 0; }
+  .lateral__marca img { width: 34px; height: 34px; }
+  .lateral__marca strong { font-size: 0.82rem; }
+  .lateral__marca span { font-size: 0.64rem; }
+
+  .lateral__nav {
+    grid-area: nav;
+    display: flex;
+    gap: 0.3rem;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .lateral__nav::-webkit-scrollbar { display: none; }
+  .lateral__nav a { padding: 0.5rem 0.7rem; font-size: 0.8rem; min-height: 40px; }
+  .lateral__nav svg { width: 16px; height: 16px; flex-basis: 16px; }
+
+  .lateral__cuenta {
+    grid-area: cuenta;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .lateral__usuario { display: none; }
+
+  .boton-cerrar {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+
+  .contenido { padding: 1.1rem 0.95rem 2.5rem; }
+  .cabecera { gap: 0.7rem; margin-bottom: 1.1rem; }
+  h1 { font-size: 1.35rem; }
+  .cabecera__texto p { font-size: 0.87rem; }
+  .cabecera__acciones { width: 100%; }
+  .cabecera__acciones .boton { flex: 1 1 auto; }
+
+  .metricas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .metrica { padding: 0.8rem 0.9rem; }
+  .metrica__etiqueta { font-size: 0.64rem; letter-spacing: 0.06em; }
+  .metrica__valor { font-size: 1.5rem; }
+  .metrica__nota { font-size: 0.72rem; }
+
+  .tarjeta { padding: 1rem 0.95rem; }
+  .tarjeta__cabecera { gap: 0.35rem; }
+
+  .pestanas { display: flex; width: 100%; overflow-x: auto; }
+  .pestanas button { flex: 1 0 auto; padding: 0.5rem 0.8rem; font-size: 0.8rem; }
+
+  .barra-herramientas { gap: 0.6rem; margin-bottom: 0.9rem; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.15rem; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+}
+
+@media (max-width: 720px) {
+  .tabla-envoltura {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+
+  table.tabla { display: block; min-width: 0; font-size: 0.88rem; }
+  table.tabla thead { display: none; }
+  table.tabla tbody { display: grid; gap: 0.7rem; }
+
+  table.tabla tbody tr {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0.9rem 0.95rem;
+    background: var(--blanco);
+    border: 1px solid var(--gris-200);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-suave);
+  }
+
+  table.tabla tbody tr:hover { background: var(--blanco); }
+  table.tabla tbody td { display: block; padding: 0; border: 0; }
+
+  table.tabla tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.18rem;
+    font-family: var(--fuente-titulo);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gris-500);
+  }
+
+  table.tabla tbody td.celda-acciones {
+    border-top: 1px solid var(--gris-100);
+    padding-top: 0.55rem;
+  }
+
+  table.tabla tbody td.celda-acciones::before { display: none; }
+  .celda-acciones .acciones-fila .boton { flex: 1 1 auto; }
+}
+
+@media (max-width: 640px) {
+  .modal { padding: 0; place-items: stretch; }
+
+  .modal__caja {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .modal__cabecera { padding: 1rem 0.95rem; }
+  .modal__cuerpo { padding: 1rem 0.95rem; }
+  .modal__acciones { padding: 0.75rem 0.95rem calc(0.75rem + env(safe-area-inset-bottom, 0px)); }
+  .modal__acciones .boton { flex: 1 1 100%; }
+
+  .detalle-lista { grid-template-columns: 1fr; }
+
+  .toast {
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0.9rem;
+    max-width: none;
+  }
+
+  .tabla__pie { flex-direction: column; align-items: stretch; }
+  .tabla__pie .boton { width: 100%; }
+
+  .boton { min-height: 44px; }
+  .chip { min-height: 38px; }
+
+  .campo input,
+  .campo select,
+  .campo textarea,
+  .form-editar .campo input,
+  .form-editar .campo select,
+  .form-editar .campo textarea { font-size: 16px; }
+
+  .acceso__lado { padding: 1.25rem; }
+  .acceso__caja { padding: 1.4rem 1.15rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

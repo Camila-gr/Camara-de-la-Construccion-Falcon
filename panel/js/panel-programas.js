@@ -434,6 +434,9 @@
       filas: filas,
       vacio: "No hay respuestas que coincidan con los filtros aplicados.",
       onFila: abrirDetalle,
+      acciones: function (fila) {
+        return P.botonesRegistro(fila, { editar: editarRegistro, eliminar: eliminarRegistro });
+      },
       columnas: columnasTabla()
     });
   }
@@ -473,8 +476,57 @@
     P.modal({
       titulo: nombrePersona(fila),
       subtitulo: (parroquiaDe(fila) || "Sin parroquia") + " · " + (P.fechaDe(fila) || "sin fecha"),
-      contenido: contenedor
+      contenido: contenedor,
+      acciones: [
+        {
+          texto: "Editar",
+          clase: "boton--claro",
+          onClick: function (cerrar) {
+            cerrar();
+            editarRegistro(fila);
+          }
+        },
+        {
+          texto: "Eliminar",
+          clase: "boton--peligro",
+          onClick: function (cerrar) {
+            cerrar();
+            eliminarRegistro(fila);
+          }
+        }
+      ]
     });
+  }
+
+  /* =========================================================
+     Edición y eliminación de respuestas
+     ========================================================= */
+  function reemplazarRegistro(nueva) {
+    var nombre = estado.pestana;
+    var id = P.idDe(nueva);
+    cache[nombre] = (cache[nombre] || []).map(function (fila) {
+      return P.idDe(fila) === id ? nueva : fila;
+    });
+    preguntasPorTabla[nombre] = calcularPreguntas(cache[nombre]);
+    refrescarVista();
+  }
+
+  function quitarRegistro(eliminada) {
+    var nombre = estado.pestana;
+    var id = P.idDe(eliminada);
+    cache[nombre] = (cache[nombre] || []).filter(function (fila) {
+      return P.idDe(fila) !== id;
+    });
+    preguntasPorTabla[nombre] = calcularPreguntas(cache[nombre]);
+    refrescarVista();
+  }
+
+  function editarRegistro(fila) {
+    P.editarRegistro(TABLAS[estado.pestana], fila, reemplazarRegistro, nombrePersona(fila));
+  }
+
+  function eliminarRegistro(fila) {
+    P.eliminarRegistro(TABLAS[estado.pestana], fila, quitarRegistro, nombrePersona(fila));
   }
 
   /* =========================================================

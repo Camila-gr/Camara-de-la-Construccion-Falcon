@@ -8,14 +8,16 @@
    1. Crea la tabla pública panel_admins (quién puede entrar al panel).
    2. Crea la función es_panel_admin(), que responde si el usuario
       autenticado actual está en esa tabla.
-   3. Habilita RLS y otorga SOLO lectura (SELECT) al rol
-      "authenticated" y solo para administradores, en:
+   3. Habilita RLS y otorga al rol "authenticated" y solo para
+      administradores, en:
         - agremiados
         - convenios_censo
         - programas_diagnosticos
         - programas_postulaciones
-   El público (anon) sigue sin poder leer nada: los formularios
-   del sitio continúan escribiendo únicamente por RPC.
+      los permisos de lectura (SELECT), edición (UPDATE) y
+      eliminación (DELETE) que usa el panel.
+   El público (anon) sigue sin poder leer ni modificar nada:
+   los formularios del sitio continúan escribiendo por RPC.
 
    Es idempotente: se puede volver a ejecutar sin romper nada.
    ========================================================= */
@@ -81,6 +83,40 @@ begin
     execute format('drop policy if exists panel_admin_lectura on public.%I', tabla);
     execute format(
       'create policy panel_admin_lectura on public.%I for select to authenticated using (public.es_panel_admin())',
+      tabla
+    );
+  end loop;
+end $$;
+
+/* ---------- 4. Edición y eliminación desde el panel ---------- */
+do $$
+declare
+  tabla text;
+  tablas text[] := array[
+    'agremiados',
+    'convenios_censo',
+    'programas_diagnosticos',
+    'programas_postulaciones'
+  ];
+begin
+  foreach tabla in array tablas loop
+    if to_regclass('public.' || tabla) is null then
+      raise notice 'Aviso: la tabla public.% no existe, se omite.', tabla;
+      continue;
+    end if;
+
+    execute format('grant update, delete on public.%I to authenticated', tabla);
+
+    execute format('drop policy if exists panel_admin_edicion on public.%I', tabla);
+    execute format(
+      'create policy panel_admin_edicion on public.%I for update to authenticated ' ||
+      'using (public.es_panel_admin()) with check (public.es_panel_admin())',
+      tabla
+    );
+
+    execute format('drop policy if exists panel_admin_eliminacion on public.%I', tabla);
+    execute format(
+      'create policy panel_admin_eliminacion on public.%I for delete to authenticated using (public.es_panel_admin())',
       tabla
     );
   end loop;

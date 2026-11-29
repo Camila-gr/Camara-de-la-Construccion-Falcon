@@ -73,6 +73,10 @@
       conteos[cat] = (conteos[cat] || 0) + 1;
     });
 
+    if (!Object.prototype.hasOwnProperty.call(conteos, estado.categoria)) {
+      estado.categoria = "Todas";
+    }
+
     Object.keys(conteos).forEach(function (nombre) {
       var activo = estado.categoria === nombre;
       chips.appendChild(P.crear("button", {
@@ -103,6 +107,9 @@
       filas: filas,
       vacio: "No hay agremiados que coincidan con los filtros aplicados.",
       onFila: abrirDetalle,
+      acciones: function (fila) {
+        return P.botonesRegistro(fila, { editar: editarRegistro, eliminar: eliminarRegistro });
+      },
       columnas: [
         {
           titulo: "Agremiado",
@@ -151,6 +158,22 @@
       subtitulo: categoriaDe(fila) + " · " + (P.fechaDe(fila) || "sin fecha"),
       contenido: lista,
       acciones: [
+        {
+          texto: "Editar",
+          clase: "boton--claro",
+          onClick: function (cerrar) {
+            cerrar();
+            editarRegistro(fila);
+          }
+        },
+        {
+          texto: "Eliminar",
+          clase: "boton--peligro",
+          onClick: function (cerrar) {
+            cerrar();
+            eliminarRegistro(fila);
+          }
+        },
         {
           texto: "PDF de esta categoría",
           clase: "boton--acento",
@@ -230,6 +253,45 @@
     });
 
     PDF.guardar(doc, "agremiados-" + (tituloFiltro || "todas"));
+  }
+
+  /* ---------- Edición y eliminación ---------- */
+  function refrescar() {
+    if (!registros.length) {
+      metricas.hidden = true;
+      tarjeta.hidden = true;
+      if (cargando) cargando.hidden = true;
+      P.aviso(document.querySelector("[data-error-panel]"), null,
+        "Todavía no hay agremiados registrados en la base de datos.");
+      return;
+    }
+    P.aviso(document.querySelector("[data-error-panel]"), null, "");
+    pintarMetricas();
+    pintarChips();
+    pintarTabla();
+    tarjeta.hidden = false;
+  }
+
+  function reemplazarRegistro(nueva) {
+    var id = P.idDe(nueva);
+    registros = registros.map(function (fila) {
+      return P.idDe(fila) === id ? nueva : fila;
+    });
+    refrescar();
+  }
+
+  function quitarRegistro(eliminada) {
+    var id = P.idDe(eliminada);
+    registros = registros.filter(function (fila) { return P.idDe(fila) !== id; });
+    refrescar();
+  }
+
+  function editarRegistro(fila) {
+    P.editarRegistro("agremiados", fila, reemplazarRegistro);
+  }
+
+  function eliminarRegistro(fila) {
+    P.eliminarRegistro("agremiados", fila, quitarRegistro);
   }
 
   /* ---------- Eventos ---------- */

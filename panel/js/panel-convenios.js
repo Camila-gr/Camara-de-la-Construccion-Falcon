@@ -155,6 +155,10 @@
       var modalidad = modalidadDe(fila);
       return modalidad ? [modalidad] : [];
     })).sort(), "Todas las modalidades");
+
+    estado.area = filtroArea.value;
+    estado.turno = filtroTurno.value;
+    estado.modalidad = filtroModalidad.value;
   }
 
   /* ---------- Tabla ---------- */
@@ -174,6 +178,9 @@
       vacio: "No hay inscritos que coincidan con los filtros aplicados.",
       porPagina: 25,
       onFila: abrirDetalle,
+      acciones: function (fila) {
+        return P.botonesRegistro(fila, { editar: editarRegistro, eliminar: eliminarRegistro });
+      },
       columnas: [
         {
           titulo: "Inscrito",
@@ -240,6 +247,22 @@
       subtitulo: "Censo de formación técnica · " + (P.fechaDe(fila) || "sin fecha"),
       contenido: lista,
       acciones: [
+        {
+          texto: "Editar",
+          clase: "boton--claro",
+          onClick: function (cerrar) {
+            cerrar();
+            editarRegistro(fila);
+          }
+        },
+        {
+          texto: "Eliminar",
+          clase: "boton--peligro",
+          onClick: function (cerrar) {
+            cerrar();
+            eliminarRegistro(fila);
+          }
+        },
         {
           texto: "Constancia en PDF",
           clase: "boton--acento",
@@ -447,6 +470,47 @@
     });
 
     PDF.guardar(docArea, "inscritos-" + estado.area);
+  }
+
+  /* ---------- Edición y eliminación ---------- */
+  function refrescar() {
+    if (!registros.length) {
+      metricas.hidden = true;
+      bloques.hidden = true;
+      tarjeta.hidden = true;
+      if (cargando) cargando.hidden = true;
+      P.aviso(document.querySelector("[data-error-panel]"), null,
+        "Todavía no hay personas inscritas en el censo de formación técnica.");
+      return;
+    }
+    P.aviso(document.querySelector("[data-error-panel]"), null, "");
+    pintarFiltros();
+    pintarMetricas();
+    pintarEstadisticas();
+    pintarTabla();
+    tarjeta.hidden = false;
+  }
+
+  function reemplazarRegistro(nueva) {
+    var id = P.idDe(nueva);
+    registros = registros.map(function (fila) {
+      return P.idDe(fila) === id ? nueva : fila;
+    });
+    refrescar();
+  }
+
+  function quitarRegistro(eliminada) {
+    var id = P.idDe(eliminada);
+    registros = registros.filter(function (fila) { return P.idDe(fila) !== id; });
+    refrescar();
+  }
+
+  function editarRegistro(fila) {
+    P.editarRegistro("convenios_censo", fila, reemplazarRegistro);
+  }
+
+  function eliminarRegistro(fila) {
+    P.eliminarRegistro("convenios_censo", fila, quitarRegistro);
   }
 
   /* ---------- Eventos ---------- */

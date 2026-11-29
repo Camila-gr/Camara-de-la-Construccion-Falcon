@@ -267,9 +267,14 @@
     var codigo = err && (err.code || err.status || err.error_code);
 
     if (String(codigo) === "42501" || /permission denied/i.test(mensaje)) {
-      return "La base de datos todavía no autoriza la lectura del panel. " +
+      return "La base de datos todavía no autoriza la lectura, edición o eliminación desde el panel. " +
         "Ejecuta el script panel/sql/panel-admin.sql en el SQL Editor de Supabase " +
         "y confirma que tu usuario esté registrado como administrador.";
+    }
+    if (/row-level security|violates row-level/i.test(mensaje)) {
+      return "La base de datos no autoriza modificar ni eliminar este registro. " +
+        "Vuelve a ejecutar panel/sql/panel-admin.sql en Supabase para habilitar " +
+        "la edición y la eliminación de los administradores.";
     }
     if (String(codigo) === "PGRST205" || /could not find the table/i.test(mensaje)) {
       return "No se encontró la tabla esperada en la base de datos. Verifica el nombre de la tabla en Supabase.";
@@ -373,7 +378,9 @@
     var filas = opciones.filas || [];
     var porPagina = opciones.porPagina || 25;
     var visibles = porPagina;
-    var columnas = opciones.columnas || [];
+    var columnas = (opciones.columnas || []).slice();
+    var hayAcciones = typeof opciones.acciones === "function";
+    if (hayAcciones) columnas.push({ titulo: "Acciones", acciones: true });
 
     if (!filas.length) {
       contenedor.appendChild(crear("div", { clase: "tabla__vacio", texto: opciones.vacio || "No hay registros para mostrar." }));
@@ -391,8 +398,17 @@
 
       var tbody = crear("tbody", null, filas.slice(0, visibles).map(function (fila) {
         var tr = crear("tr", null, columnas.map(function (col) {
+          if (col.acciones) {
+            var celdaAcciones = crear("td", { clase: "celda-acciones" }, [
+              crear("div", { clase: "acciones-fila" }, opciones.acciones(fila) || [])
+            ]);
+            celdaAcciones.addEventListener("click", function (e) { e.stopPropagation(); });
+            celdaAcciones.addEventListener("keydown", function (e) { e.stopPropagation(); });
+            return celdaAcciones;
+          }
           var contenido = col.render ? col.render(fila) : textoDe(valor(fila, [col.clave]));
           var td = crear("td", null, []);
+          if (col.titulo) td.dataset.label = col.titulo;
           if (contenido instanceof Node) td.appendChild(contenido);
           else td.textContent = contenido === null || contenido === undefined ? "" : String(contenido);
           return td;
@@ -438,6 +454,266 @@
     }
 
     pintar();
+  }
+
+  /* =========================================================
+     Edición y eliminación de registros
+     ========================================================= */
+  var CLAVES_NO_EDITABLES = ["id", "uuid", "registro_id", "creado_en", "created_at"];
+
+  function serializarCampo(dato) {
+    if (esVacio(dato)) return "";
+    if (Array.isArray(dato)) {
+      return dato.map(function (item) { return textoDe(item); }).join("\n");
+    }
+    if (typeof dato === "object") {
+      try { return JSON.stringify(dato, null, 2); } catch (e) { return ""; }
+    }
+    return String(dato);
+  }
+
+  function esFechaSimple(texto) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(texto);
+  }
+
+  function campoEditor(clave, dato) {
+    var id = "editar-" + clave;
+    var control;
+    var tipo = "texto";
+
+    if (Array.isArray(dato)) {
+      tipo = "lista";
+      control = crear("textarea", { id: id, rows: 3 });
+      control.value = serializarCampo(dato);
+    } else if (dato !== null && typeof dato === "object") {
+      tipo = "json";
+      control = crear("textarea", { id: id, rows: 5, spellcheck: "false" });
+      control.value = serializarCampo(dato);
+    } else if (typeof dato === "boolean") {
+      tipo = "boolean";
+      control = crear("select", { id: id }, [
+        crear("option", { value: "true", texto: "Sí" }),
+        crear("option", { value: "false", texto: "No" })
+      ]);
+      control.value = dato ? "true" : "false";
+    } else if (typeof dato === "number") {
+      tipo = "numero";
+      control = crear("input", { id: id, type: "number", step: "any", inputmode: "decimal" });
+      control.value = String(dato);
+    } else if (esFechaSimple(serializarCampo(dato))) {
+      tipo = "fecha";
+      control = crear("input", { id: id, type: "date" });
+      control.value = serializarCampo(dato);
+    } else if (serializarCampo(dato).length > 70) {
+      control = crear("textarea", { id: id, rows: 3 });
+      control.value = serializarCampo(dato);
+    } else {
+      control = crear("input", { id: id, type: "text" });
+      control.value = serializarCampo(dato);
+    }
+
+    control.dataset.tipo = tipo;
+    control.dataset.clave = clave;
+    control.dataset.etiqueta = etiqueta(clave);
+    control.dataset.original = control.value;
+
+    var ayuda = tipo === "lista" ? "Un valor por línea." :
+      tipo === "json" ? "Estructura JSON." : "";
+
+    return {
+      control: control,
+      nodo: crear("div", { clase: "campo" }, [
+        crear("label", { for: id, texto: etiqueta(clave) }),
+        control,
+        ayuda ? crear("small", { clase: "form-editar__nota", texto: ayuda }) : null
+      ])
+    };
+  }
+
+  function convertirCampo(control) {
+    var bruto = control.value;
+    var tipo = control.dataset.tipo;
+
+    if (tipo === "lista") {
+      return bruto.split("\n").map(function (item) { return item.trim(); }).filter(Boolean);
+    }
+    if (tipo === "json") {
+      if (!bruto.trim()) return null;
+      try { return JSON.parse(bruto); }
+      catch (e) {
+        throw new Error("El campo «" + control.dataset.etiqueta + "» debe contener un JSON válido.");
+      }
+    }
+    if (tipo === "boolean") return bruto === "true";
+    if (tipo === "numero") return bruto === "" ? null : Number(bruto);
+    if (tipo === "texto") return bruto === "" ? null : bruto;
+    return bruto === "" ? null : bruto;
+  }
+
+  function claveIdDe(fila) {
+    return claveDe(fila, ["id", "uuid", "registro_id"]);
+  }
+
+  function editarRegistro(tabla, fila, alGuardar, titulo) {
+    var claveId = claveIdDe(fila);
+    var id = claveId ? textoDe(fila[claveId]) : "";
+
+    if (!sb) {
+      toast("El cliente de Supabase no está disponible.", "error");
+      return;
+    }
+    if (!id) {
+      toast("Este registro no tiene identificador, no se puede editar.", "error");
+      return;
+    }
+
+    var controles = [];
+    var form = crear("form", { clase: "form-editar", novalidate: true });
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+    var avisoForm = crear("div", { clase: "aviso aviso--error", hidden: true });
+    form.appendChild(avisoForm);
+
+    Object.keys(fila).forEach(function (clave) {
+      if (CLAVES_NO_EDITABLES.indexOf(sinPrefijo(clave)) > -1) return;
+      var campo = campoEditor(clave, fila[clave]);
+      controles.push(campo.control);
+      form.appendChild(campo.nodo);
+    });
+
+    if (!controles.length) {
+      toast("Este registro no tiene campos editables.", "error");
+      return;
+    }
+
+    form.appendChild(crear("p", {
+      clase: "form-editar__nota",
+      texto: "Los cambios se guardan directamente en la base de datos del sitio."
+    }));
+
+    modal({
+      titulo: "Editar registro",
+      subtitulo: titulo || nombreDe(fila),
+      contenido: form,
+      acciones: [{
+        texto: "Guardar cambios",
+        clase: "boton--acento",
+        onClick: function (cerrar) { guardar(cerrar); }
+      }]
+    });
+
+    function guardar(cerrar) {
+      var cambios = {};
+      var error = null;
+
+      controles.forEach(function (control) {
+        if (control.value === control.dataset.original) return;
+        try {
+          cambios[control.dataset.clave] = convertirCampo(control);
+        } catch (e) {
+          error = e;
+        }
+      });
+
+      if (error) {
+        avisoForm.hidden = false;
+        avisoForm.innerHTML = "";
+        avisoForm.appendChild(crear("div", { texto: error.message }));
+        return;
+      }
+
+      if (!Object.keys(cambios).length) {
+        toast("No hay cambios para guardar.");
+        cerrar();
+        return;
+      }
+
+      var enviar = document.querySelector(".modal__acciones .boton--acento");
+      if (enviar) { enviar.disabled = true; enviar.textContent = "Guardando…"; }
+
+      sb.from(tabla).update(cambios).eq(claveId, id).select("*").then(function (res) {
+        if (res.error) throw res.error;
+        var actualizada = res.data && res.data[0];
+        cerrar();
+        toast("Registro actualizado correctamente.");
+        if (alGuardar) alGuardar(actualizada || Object.assign({}, fila, cambios));
+      }).catch(function (err) {
+        if (enviar) { enviar.disabled = false; enviar.textContent = "Guardar cambios"; }
+        avisoForm.hidden = false;
+        avisoForm.innerHTML = "";
+        avisoForm.appendChild(crear("div", { texto: errorAmigable(err) }));
+        console.error(err);
+      });
+    }
+  }
+
+  function eliminarRegistro(tabla, fila, alEliminar, descripcion) {
+    var claveId = claveIdDe(fila);
+    var id = claveId ? textoDe(fila[claveId]) : "";
+
+    if (!sb) {
+      toast("El cliente de Supabase no está disponible.", "error");
+      return;
+    }
+    if (!id) {
+      toast("Este registro no tiene identificador, no se puede eliminar.", "error");
+      return;
+    }
+
+    var cuerpo = crear("div", null, [
+      crear("p", null, [
+        document.createTextNode("Vas a eliminar definitivamente el registro de "),
+        crear("strong", { texto: descripcion || nombreDe(fila) }),
+        document.createTextNode(". Esta acción no se puede deshacer.")
+      ]),
+      crear("p", { clase: "celda-secundaria", texto: "Registro: " + id })
+    ]);
+
+    modal({
+      titulo: "Eliminar registro",
+      subtitulo: descripcion || nombreDe(fila),
+      contenido: cuerpo,
+      acciones: [{
+        texto: "Eliminar definitivamente",
+        clase: "boton--peligro",
+        onClick: function (cerrar) {
+          var boton = document.querySelector(".modal__acciones .boton--peligro");
+          if (boton) { boton.disabled = true; boton.textContent = "Eliminando…"; }
+
+          sb.from(tabla).delete().eq(claveId, id).select(claveId).then(function (res) {
+            if (res.error) throw res.error;
+            cerrar();
+            toast("Registro eliminado.");
+            if (alEliminar) alEliminar(fila);
+          }).catch(function (err) {
+            if (boton) { boton.disabled = false; boton.textContent = "Eliminar definitivamente"; }
+            toast(errorAmigable(err), "error");
+            console.error(err);
+          });
+        }
+      }]
+    });
+  }
+
+  function botonesRegistro(fila, manejadores) {
+    if (!idDe(fila)) return [];
+
+    return [
+      crear("button", {
+        type: "button",
+        clase: "boton boton--fantasma boton--mini",
+        texto: "Editar",
+        "aria-label": "Editar " + nombreDe(fila),
+        onclick: function () { manejadores.editar(fila); }
+      }),
+      crear("button", {
+        type: "button",
+        clase: "boton boton--peligro boton--mini",
+        texto: "Eliminar",
+        "aria-label": "Eliminar " + nombreDe(fila),
+        onclick: function () { manejadores.eliminar(fila); }
+      })
+    ];
   }
 
   /* =========================================================
@@ -646,6 +922,9 @@
     barras: barras,
     metricas: metricas,
     cargarTabla: cargarTabla,
+    editarRegistro: editarRegistro,
+    eliminarRegistro: eliminarRegistro,
+    botonesRegistro: botonesRegistro,
     iniciar: iniciar,
     errorFatal: errorFatal,
     clavesIdentidad: CLAVES_IDENTIDAD,
