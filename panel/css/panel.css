@@ -302,6 +302,13 @@ button, input, select, textarea {
 
 .tarjeta + .tarjeta { margin-top: 1.25rem; }
 
+/* Separación uniforme entre una tarjeta y la rejilla que viene después */
+.tarjeta + .rejilla-2,
+.rejilla-2 + .rejilla-2 { margin-top: 1.5rem; }
+
+/* La tarjeta que sigue a la rejilla toma la separación del margen inferior de la rejilla */
+.rejilla-2 + .tarjeta { margin-top: 0; }
+
 .tarjeta__cabecera {
   display: flex;
   flex-wrap: wrap;
@@ -362,8 +369,12 @@ button, input, select, textarea {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 1.25rem;
-  align-items: start;
+  align-items: stretch;
+  margin-bottom: 1.5rem;
 }
+
+/* Dentro de la rejilla las tarjetas van alineadas: sin margen extra entre ellas */
+.rejilla-2 > .tarjeta + .tarjeta { margin-top: 0; }
 
 /* Controles: búsqueda, filtros, chips */
 .barra-herramientas {
