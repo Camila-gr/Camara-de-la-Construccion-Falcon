@@ -274,8 +274,12 @@
     if (String(codigo) === "PGRST301" || /JWT|token/i.test(mensaje)) {
       return "Tu sesión expiró. Vuelve a iniciar sesión.";
     }
+    if (String(codigo) === "SIN_RESPUESTA") {
+      return "La base de datos no aplicó el cambio: tu cuenta no tiene permiso de edición o el registro ya no existe. " +
+        "Ejecuta panel/sql/panel-admin.sql en el SQL Editor de Supabase y confirma tu usuario administrador.";
+    }
     if (/Failed to fetch|NetworkError|network/i.test(mensaje)) {
-      return "No se pudo conectar con la base de datos. Revisa tu conexión a internet.";
+      return "No se pudo conectar con la base de datos. Revisa tu conexión a internet y que la dirección del proyecto en Supabase sea la correcta.";
     }
     return mensaje || "Ocurrió un error inesperado al consultar los datos.";
   }
@@ -620,6 +624,11 @@
       sb.from(tabla).update(cambios).eq(claveId, id).select("*").then(function (res) {
         if (res.error) throw res.error;
         var actualizada = res.data && res.data[0];
+        if (!actualizada) {
+          var sinPermiso = new Error("La base de datos no devolvió el registro actualizado.");
+          sinPermiso.code = "SIN_RESPUESTA";
+          throw sinPermiso;
+        }
         cerrar();
         toast("Registro actualizado correctamente.");
         if (alGuardar) alGuardar(actualizada || Object.assign({}, fila, cambios));
@@ -668,6 +677,11 @@
 
           sb.from(tabla).delete().eq(claveId, id).select(claveId).then(function (res) {
             if (res.error) throw res.error;
+            if (!res.data || !res.data.length) {
+              var sinPermiso = new Error("La base de datos no devolvió el registro eliminado.");
+              sinPermiso.code = "SIN_RESPUESTA";
+              throw sinPermiso;
+            }
             cerrar();
             toast("Registro eliminado.");
             if (alEliminar) alEliminar(fila);
