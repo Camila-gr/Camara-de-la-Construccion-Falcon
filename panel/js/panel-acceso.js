@@ -8,6 +8,30 @@
   var boton = document.getElementById("acceso-enviar");
   var campoCorreo = document.getElementById("acceso-correo");
   var campoClave = document.getElementById("acceso-clave");
+  var botonOjo = document.getElementById("acceso-clave-ver");
+
+  /* Botón del ojo: muestra u oculta la contraseña que se está escribiendo */
+  if (campoClave && botonOjo) {
+    var iconosOjo = botonOjo.querySelectorAll(".campo__ojo-icono");
+
+    botonOjo.addEventListener("click", function () {
+      var mostrar = campoClave.type === "password";
+      campoClave.type = mostrar ? "text" : "password";
+
+      botonOjo.setAttribute("aria-pressed", mostrar ? "true" : "false");
+      botonOjo.setAttribute("aria-label", mostrar ? "Ocultar contraseña" : "Mostrar contraseña");
+      botonOjo.title = mostrar ? "Ocultar contraseña" : "Mostrar contraseña";
+
+      for (var i = 0; i < iconosOjo.length; i++) {
+        iconosOjo[i].hidden = iconosOjo[i].getAttribute("data-ojo") === (mostrar ? "cerrado" : "abierto");
+      }
+
+      /* El cursor se queda al final para seguir escribiendo */
+      campoClave.focus();
+      var largo = campoClave.value.length;
+      if (campoClave.setSelectionRange) campoClave.setSelectionRange(largo, largo);
+    });
+  }
 
   if (!sb || !form) {
     if (aviso) {

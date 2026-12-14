@@ -423,6 +423,38 @@ button, input, select, textarea {
 
 .campo--buscar { position: relative; }
 
+/* Campo con botón para mostrar u ocultar la contraseña */
+.campo__con-boton {
+  position: relative;
+  display: block;
+}
+
+.campo__con-boton input { padding-right: 2.9rem; }
+
+.campo__ojo {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  width: 2.2rem;
+  height: 2.2rem;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-sm);
+  background: transparent;
+  color: var(--gris-500);
+  cursor: pointer;
+  line-height: 0;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.campo__ojo:hover { color: var(--terracota); background: rgba(163, 81, 57, 0.08); }
+.campo__ojo:active { background: rgba(163, 81, 57, 0.14); }
+.campo__ojo:focus-visible { outline: 2px solid var(--terracota); outline-offset: 1px; }
+.campo__ojo-icono[hidden] { display: none; }
+
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -967,6 +999,11 @@ table.tabla tbody tr.fila--clicable { cursor: pointer; }
   .detalle-lista dd { padding-top: 0; }
   .barra-herramientas { flex-direction: column; align-items: stretch; }
   .campo { min-width: 0; }
+
+  /* El botón del ojo ocupa más espacio: es más fácil de pulsar con el dedo */
+  .campo__con-boton input { padding-right: 3.15rem; }
+  .campo__ojo { right: 0.25rem; width: 2.5rem; height: 2.5rem; }
+  .campo__ojo-icono { width: 20px; height: 20px; }
 }
 
 /* Acciones por registro y formulario de edición */
