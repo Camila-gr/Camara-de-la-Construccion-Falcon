@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /panel/
 
-Sitemap: https://camaraconstruccionfalcon.org.ve/sitemap.xml
+Sitemap: https://cvconstruccionfalcon.com/sitemap.xml
