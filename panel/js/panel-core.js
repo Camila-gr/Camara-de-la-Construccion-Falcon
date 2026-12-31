@@ -851,8 +851,22 @@
     document.querySelectorAll("[data-cerrar-sesion]").forEach(function (boton) {
       boton.addEventListener("click", function () {
         boton.disabled = true;
+        try { sessionStorage.removeItem("panel_ultima_actividad"); sessionStorage.removeItem("panel_oculto_desde"); } catch (e) {}
         sb.auth.signOut().then(function () {
           window.location.replace("index.html");
+        });
+      });
+    });
+
+    // Al salir hacia el sitio público desde el panel, se cierra la sesión.
+    document.querySelectorAll("a[href*='..']").forEach(function (enlace) {
+      enlace.addEventListener("click", function (e) {
+        e.preventDefault();
+        try { sessionStorage.removeItem("panel_ultima_actividad"); sessionStorage.removeItem("panel_oculto_desde"); } catch (err) {}
+        sb.auth.signOut().then(function () {
+          window.location.href = enlace.getAttribute("href");
+        }).catch(function () {
+          window.location.href = enlace.getAttribute("href");
         });
       });
     });
@@ -864,16 +878,124 @@
     });
   }
 
+  /* Cierre de sesión automático por inactividad / segundo plano */
+  var INACTIVIDAD_MAX_MS = 15 * 60 * 1000;
+  var SEGUNDO_PLANO_MAX_MS = 5 * 60 * 1000;
+  var REVISION_INACTIVIDAD_MS = 10 * 1000;
+
+  var temporizadorInactividad = null;
+  var cerrandoPorInactividad = false;
+
+  function leerUltimaActividad() {
+    try {
+      var v = sessionStorage.getItem("panel_ultima_actividad");
+      return v ? parseInt(v, 10) : null;
+    } catch (e) { return null; }
+  }
+  function leerOcultoDesde() {
+    try {
+      var v = sessionStorage.getItem("panel_oculto_desde");
+      return v ? parseInt(v, 10) : null;
+    } catch (e) { return null; }
+  }
+  function guardarUltimaActividad(ts) {
+    try { sessionStorage.setItem("panel_ultima_actividad", String(ts)); } catch (e) {}
+  }
+  function guardarOcultoDesde(ts) {
+    try {
+      if (ts === null || ts === undefined) sessionStorage.removeItem("panel_oculto_desde");
+      else sessionStorage.setItem("panel_oculto_desde", String(ts));
+    } catch (e) {}
+  }
+
+  function debeCerrarPorInactividad() {
+    var ahora = Date.now();
+    var oculto = leerOcultoDesde();
+    if (oculto && (ahora - oculto >= SEGUNDO_PLANO_MAX_MS)) return true;
+    var ultima = leerUltimaActividad();
+    if (ultima && (ahora - ultima >= INACTIVIDAD_MAX_MS)) return true;
+    return false;
+  }
+
+  function cerrarSesionPorInactividad(mensaje) {
+    if (cerrandoPorInactividad) return;
+    cerrandoPorInactividad = true;
+    try { sessionStorage.removeItem("panel_ultima_actividad"); sessionStorage.removeItem("panel_oculto_desde"); } catch (e) {}
+    if (sb) {
+      sb.auth.signOut().then(function () {
+        redirigirAcceso("inactividad");
+      }).catch(function () {
+        redirigirAcceso("inactividad");
+      });
+    } else {
+      redirigirAcceso("inactividad");
+    }
+  }
+
+  function iniciarControlInactividad() {
+    guardarUltimaActividad(Date.now());
+    guardarOcultoDesde(document.hidden ? Date.now() : null);
+
+    var marcarActividad = function () {
+      if (!document.hidden) guardarUltimaActividad(Date.now());
+    };
+    ["mousedown", "mousemove", "keydown", "scroll", "touchstart", "click", "input"]
+      .forEach(function (ev) { document.addEventListener(ev, marcarActividad, { passive: true }); });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        guardarOcultoDesde(Date.now());
+      } else {
+        var oculto = leerOcultoDesde();
+        var tiempoOculto = oculto ? Date.now() - oculto : 0;
+        guardarOcultoDesde(null);
+        if (tiempoOculto >= SEGUNDO_PLANO_MAX_MS) {
+          cerrarSesionPorInactividad("Sesión cerrada: el panel estuvo en segundo plano demasiado tiempo.");
+        } else {
+          guardarUltimaActividad(Date.now());
+        }
+      }
+    });
+
+    if (temporizadorInactividad) clearInterval(temporizadorInactividad);
+    temporizadorInactividad = setInterval(function () {
+      var ahora = Date.now();
+      if (document.hidden) {
+        var oculto = leerOcultoDesde();
+        if (oculto && (ahora - oculto >= SEGUNDO_PLANO_MAX_MS)) {
+          cerrarSesionPorInactividad("Sesión cerrada: el panel estuvo en segundo plano demasiado tiempo.");
+        }
+      } else {
+        var ultima = leerUltimaActividad();
+        if (ultima && (ahora - ultima >= INACTIVIDAD_MAX_MS)) {
+          cerrarSesionPorInactividad("Sesión cerrada por inactividad.");
+        }
+      }
+    }, REVISION_INACTIVIDAD_MS);
+  }
+
   function iniciar() {
     return verificarSesion().then(function (sesion) {
+      if (debeCerrarPorInactividad()) {
+        cerrandoPorInactividad = true;
+        try { sessionStorage.removeItem("panel_ultima_actividad"); sessionStorage.removeItem("panel_oculto_desde"); } catch (e) {}
+        return sb.auth.signOut().then(function () {
+          redirigirAcceso("inactividad");
+          throw new Error("INACTIVIDAD");
+        }).catch(function () {
+          redirigirAcceso("inactividad");
+          throw new Error("INACTIVIDAD");
+        });
+      }
       montarInterfaz(sesion);
+      iniciarControlInactividad();
       return sesion;
     });
   }
 
   /* Error fatal: se muestra en el contenedor indicado */
   function errorFatal(err, contenedor) {
-    if (!err || err.message === "SIN_SESION" || err.message === "NO_AUTORIZADO") return;
+    if (!err || err.message === "SIN_SESION" || err.message === "NO_AUTORIZADO" || err.message === "INACTIVIDAD") return;
     var destino = contenedor || document.querySelector("[data-error-panel]");
     if (destino) {
       destino.hidden = false;

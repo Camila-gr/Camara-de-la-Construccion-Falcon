@@ -79,7 +79,8 @@
 
   var motivos = {
     sesion: "Inicia sesión para entrar al panel.",
-    "no-autorizado": "Esa cuenta no tiene permisos de administrador. Solicita el acceso a la Cámara."
+    "no-autorizado": "Esa cuenta no tiene permisos de administrador. Solicita el acceso a la Cámara.",
+    inactividad: "Tu sesión se cerró por inactividad. Vuelve a iniciar sesión."
   };
 
   var motivo = new URLSearchParams(window.location.search).get("motivo");
@@ -97,6 +98,7 @@
       .then(function (respuesta) {
         if (respuesta.error) return;
         if (respuesta.data && respuesta.data.length) {
+          try { sessionStorage.removeItem("panel_ultima_actividad"); sessionStorage.removeItem("panel_oculto_desde"); } catch (e) {}
           window.location.replace("inicio.html");
         }
       });
@@ -145,6 +147,7 @@
                 throw new Error("NO_AUTORIZADO");
               });
             }
+            try { sessionStorage.removeItem("panel_ultima_actividad"); sessionStorage.removeItem("panel_oculto_desde"); } catch (e) {}
             window.location.replace("inicio.html");
           });
       })
